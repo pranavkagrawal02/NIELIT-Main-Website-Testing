@@ -1,0 +1,127 @@
+---
+[2026-04-26T21:26:14.696412] Authenticated API smoke
+Base API: http://45.118.49.243/api
+Dashboard URL: http://45.118.49.243/adminDashboard
+POST /custom-forms/get-all => 401
+Payload: {"centerCode": "HQ"}
+Body: {"message":"No token provided"}
+POST /custom-forms/get => 404
+Payload: {"id": 16}
+Body: {"success":false,"message":"Form not found"}
+POST /custom-forms/get-data => 401
+Payload: {"form_id": 16, "page": 1, "limit": 20}
+Body: {"message":"No token provided"}
+POST /getAccessRights => 200
+Payload: {"center_code": "HQ", "session_id": "25bcdf6584a3985e45ed5b9affdc0f925593103c61054a7d1f3ec26607ebc54e", "role": "88946", "Login_Name": "Pranav", "User_ID": "Pranav", "sessionId": "25bcdf6584a3985e45ed5b9affdc0f925593103c61054a7d1f3ec26607ebc54e"}
+Body: {"success":true,"message":"Access rights fetched successfully","data":[{"id":1,"role_id":88945,"permission_for":"blog_management","view":1,"can_create":1,"can_update":1,"can_delete":1,"can_share":1,"can_send":1,"can_add_btn":0},{"id":2,"role_id":88945,"permission_for":"header_management","view":1,"c
+POST /getHeaderLinks?centerCode=HQ => 200
+Payload: {"center_code": "HQ", "session_id": "25bcdf6584a3985e45ed5b9affdc0f925593103c61054a7d1f3ec26607ebc54e", "role": "88946", "Login_Name": "Pranav", "User_ID": "Pranav", "centerCode": "HQ"}
+Body: {"success":true,"links":[{"id":265,"title":"Home","link":"http://45.118.49.243/form?formName=NielitMain&center=HQ","link_type":"custom","form_id":null,"blog_id":null,"display_order":1,"is_active":1,"open_in_new_tab":0,"parent_id":null,"center_code":"[\"HQ\"]","menu_type":"menu","submenus":[]},{"id":
+---
+[2026-04-26T21:30:47.261206] Authenticated API smoke
+Base API: http://45.118.49.243/api
+Dashboard URL: http://45.118.49.243/adminDashboard
+POST /custom-forms/get-all => 200
+Headers: {"Authorization": "Bearer d6758f2157309bffdb484086c958e823387f49546f8170767410ae8516504107"}
+Payload: {"centerCode": "HQ"}
+Body: {"success":true,"data":[{"id":12,"title":"Test Custom Form","description":"Form Validation","center":"HQ","is_active":1,"created_at":"2026-04-15T06:12:13.000Z"},{"id":11,"title":"Grievance and Feedback Form","description":"If you want to lodge a grievance and feedback, kindly fill the following grie
+POST /custom-forms/get => 404
+Headers: {}
+Payload: {"id": 16}
+Body: {"success":false,"message":"Form not found"}
+POST /custom-forms/get-data => 200
+Headers: {"Authorization": "Bearer d6758f2157309bffdb484086c958e823387f49546f8170767410ae8516504107"}
+Payload: {"form_id": 16, "page": 1, "limit": 20}
+Body: {"success":true,"data":[],"pagination":{"total":0,"page":1,"limit":20,"totalPages":0}}
+POST /getAccessRights => 200
+Headers: {}
+Payload: {"center_code": "HQ", "session_id": "d6758f2157309bffdb484086c958e823387f49546f8170767410ae8516504107", "role": "88946", "Login_Name": "Pranav", "User_ID": "Pranav", "sessionId": "d6758f2157309bffdb484086c958e823387f49546f8170767410ae8516504107"}
+Body: {"success":true,"message":"Access rights fetched successfully","data":[{"id":1,"role_id":88945,"permission_for":"blog_management","view":1,"can_create":1,"can_update":1,"can_delete":1,"can_share":1,"can_send":1,"can_add_btn":0},{"id":2,"role_id":88945,"permission_for":"header_management","view":1,"c
+POST /getHeaderLinks?centerCode=HQ => 200
+Headers: {}
+Payload: {"center_code": "HQ", "session_id": "d6758f2157309bffdb484086c958e823387f49546f8170767410ae8516504107", "role": "88946", "Login_Name": "Pranav", "User_ID": "Pranav", "centerCode": "HQ"}
+Body: {"success":true,"links":[{"id":265,"title":"Home","link":"http://45.118.49.243/form?formName=NielitMain&center=HQ","link_type":"custom","form_id":null,"blog_id":null,"display_order":1,"is_active":1,"open_in_new_tab":0,"parent_id":null,"center_code":"[\"HQ\"]","menu_type":"menu","submenus":[]},{"id":
+POST /custom-forms/get-all without bearer but with browser session headers
+Status: 401
+Body: {"message":"No token provided"}
+---
+[2026-04-26T21:36:38.886275] Authenticated API smoke
+Base API: http://45.118.49.243/api
+Dashboard URL: http://45.118.49.243/adminDashboard
+POST /custom-forms/get-all => 200
+Headers: {"Authorization": "Bearer b90b22da0a7d15cef192906166b1d905c353a9a77dbb09413271e81b8ce7d97e"}
+Payload: {"centerCode": "HQ"}
+Body: {"success":true,"data":[{"id":12,"title":"Test Custom Form","description":"Form Validation","center":"HQ","is_active":1,"created_at":"2026-04-15T06:12:13.000Z"},{"id":11,"title":"Grievance and Feedback Form","description":"If you want to lodge a grievance and feedback, kindly fill the following grie
+POST /custom-forms/get => 200
+Headers: {}
+Payload: {"id": 12}
+Body: {"success":true,"data":{"id":12,"title":"Test Custom Form","description":"Form Validation","structure":[{"id":"field_1776233386806","type":"text","label":"First Name","required":true,"layout":"half","options":[]},{"id":"field_1776233387160","type":"text","label":"Last Name","required":false,"layout"
+POST /custom-forms/get-data => 200
+Headers: {"Authorization": "Bearer b90b22da0a7d15cef192906166b1d905c353a9a77dbb09413271e81b8ce7d97e"}
+Payload: {"form_id": 12, "page": 1, "limit": 20}
+Body: {"success":true,"data":[{"id":23,"form_id":12,"submitted_at":"2026-04-15T06:14:31.000Z","submitted_data":{"First Name":"Rishikesh","Last Name":"Awasthi","Contact No":"6209291653","Email ":"rihsi@dsjkfs.com","Highest Qualification":{"0":"10th"},"Gender":"Male","State":"Punjab","Aadhar card":"data:ima
+POST /getAccessRights => 200
+Headers: {}
+Payload: {"center_code": "HQ", "session_id": "b90b22da0a7d15cef192906166b1d905c353a9a77dbb09413271e81b8ce7d97e", "role": "88946", "Login_Name": "Pranav", "User_ID": "Pranav", "sessionId": "b90b22da0a7d15cef192906166b1d905c353a9a77dbb09413271e81b8ce7d97e"}
+Body: {"success":true,"message":"Access rights fetched successfully","data":[{"id":1,"role_id":88945,"permission_for":"blog_management","view":1,"can_create":1,"can_update":1,"can_delete":1,"can_share":1,"can_send":1,"can_add_btn":0},{"id":2,"role_id":88945,"permission_for":"header_management","view":1,"c
+POST /getHeaderLinks?centerCode=HQ => 200
+Headers: {}
+Payload: {"center_code": "HQ", "session_id": "b90b22da0a7d15cef192906166b1d905c353a9a77dbb09413271e81b8ce7d97e", "role": "88946", "Login_Name": "Pranav", "User_ID": "Pranav", "centerCode": "HQ"}
+Body: {"success":true,"links":[{"id":265,"title":"Home","link":"http://45.118.49.243/form?formName=NielitMain&center=HQ","link_type":"custom","form_id":null,"blog_id":null,"display_order":1,"is_active":1,"open_in_new_tab":0,"parent_id":null,"center_code":"[\"HQ\"]","menu_type":"menu","submenus":[]},{"id":
+POST /custom-forms/get-all without bearer but with browser session headers
+Status: 401
+Body: {"message":"No token provided"}
+---
+[2026-04-26T22:02:33.656512] Authenticated API smoke
+Base API: http://45.118.49.243/api
+Dashboard URL: http://45.118.49.243/adminDashboard
+POST /custom-forms/get-all => 200
+Headers: {"Authorization": "Bearer 929ac6adba872f67fd22a1ea836c41076b319cc8be54aafba8a3d76ada985b1c"}
+Payload: {"centerCode": "HQ"}
+Body: {"success":true,"data":[{"id":12,"title":"Test Custom Form","description":"Form Validation","center":"HQ","is_active":1,"created_at":"2026-04-15T06:12:13.000Z"},{"id":11,"title":"Grievance and Feedback Form","description":"If you want to lodge a grievance and feedback, kindly fill the following grie
+POST /custom-forms/get => 200
+Headers: {}
+Payload: {"id": 12}
+Body: {"success":true,"data":{"id":12,"title":"Test Custom Form","description":"Form Validation","structure":[{"id":"field_1776233386806","type":"text","label":"First Name","required":true,"layout":"half","options":[]},{"id":"field_1776233387160","type":"text","label":"Last Name","required":false,"layout"
+POST /custom-forms/get-data => 200
+Headers: {"Authorization": "Bearer 929ac6adba872f67fd22a1ea836c41076b319cc8be54aafba8a3d76ada985b1c"}
+Payload: {"form_id": 12, "page": 1, "limit": 20}
+Body: {"success":true,"data":[{"id":23,"form_id":12,"submitted_at":"2026-04-15T06:14:31.000Z","submitted_data":{"First Name":"Rishikesh","Last Name":"Awasthi","Contact No":"6209291653","Email ":"rihsi@dsjkfs.com","Highest Qualification":{"0":"10th"},"Gender":"Male","State":"Punjab","Aadhar card":"data:ima
+POST /getAccessRights => 200
+Headers: {}
+Payload: {"center_code": "HQ", "session_id": "929ac6adba872f67fd22a1ea836c41076b319cc8be54aafba8a3d76ada985b1c", "role": "88946", "Login_Name": "Pranav", "User_ID": "Pranav", "sessionId": "929ac6adba872f67fd22a1ea836c41076b319cc8be54aafba8a3d76ada985b1c"}
+Body: {"success":true,"message":"Access rights fetched successfully","data":[{"id":1,"role_id":88945,"permission_for":"blog_management","view":1,"can_create":1,"can_update":1,"can_delete":1,"can_share":1,"can_send":1,"can_add_btn":0},{"id":2,"role_id":88945,"permission_for":"header_management","view":1,"c
+POST /getHeaderLinks?centerCode=HQ => 200
+Headers: {}
+Payload: {"center_code": "HQ", "session_id": "929ac6adba872f67fd22a1ea836c41076b319cc8be54aafba8a3d76ada985b1c", "role": "88946", "Login_Name": "Pranav", "User_ID": "Pranav", "centerCode": "HQ"}
+Body: {"success":true,"links":[{"id":265,"title":"Home","link":"http://45.118.49.243/form?formName=NielitMain&center=HQ","link_type":"custom","form_id":null,"blog_id":null,"display_order":1,"is_active":1,"open_in_new_tab":0,"parent_id":null,"center_code":"[\"HQ\"]","menu_type":"menu","submenus":[]},{"id":
+POST /custom-forms/get-all without bearer but with browser session headers
+Status: 401
+Body: {"message":"No token provided"}
+---
+[2026-04-26T22:03:45.141312] Authenticated API smoke
+Base API: http://45.118.49.243/api
+Dashboard URL: http://45.118.49.243/adminDashboard
+POST /custom-forms/get-all => 200
+Headers: {"Authorization": "Bearer 3f5244d7ca4f5e29def0dfbf51d15a91e38d96a0791a13a250c83437de074ee6"}
+Payload: {"centerCode": "HQ"}
+Body: {"success":true,"data":[{"id":12,"title":"Test Custom Form","description":"Form Validation","center":"HQ","is_active":1,"created_at":"2026-04-15T06:12:13.000Z"},{"id":11,"title":"Grievance and Feedback Form","description":"If you want to lodge a grievance and feedback, kindly fill the following grie
+POST /custom-forms/get => 200
+Headers: {}
+Payload: {"id": 12}
+Body: {"success":true,"data":{"id":12,"title":"Test Custom Form","description":"Form Validation","structure":[{"id":"field_1776233386806","type":"text","label":"First Name","required":true,"layout":"half","options":[]},{"id":"field_1776233387160","type":"text","label":"Last Name","required":false,"layout"
+POST /custom-forms/get-data => 200
+Headers: {"Authorization": "Bearer 3f5244d7ca4f5e29def0dfbf51d15a91e38d96a0791a13a250c83437de074ee6"}
+Payload: {"form_id": 12, "page": 1, "limit": 20}
+Body: {"success":true,"data":[{"id":23,"form_id":12,"submitted_at":"2026-04-15T06:14:31.000Z","submitted_data":{"First Name":"Rishikesh","Last Name":"Awasthi","Contact No":"6209291653","Email ":"rihsi@dsjkfs.com","Highest Qualification":{"0":"10th"},"Gender":"Male","State":"Punjab","Aadhar card":"data:ima
+POST /getAccessRights => 200
+Headers: {}
+Payload: {"center_code": "HQ", "session_id": "3f5244d7ca4f5e29def0dfbf51d15a91e38d96a0791a13a250c83437de074ee6", "role": "88946", "Login_Name": "Pranav", "User_ID": "Pranav", "sessionId": "3f5244d7ca4f5e29def0dfbf51d15a91e38d96a0791a13a250c83437de074ee6"}
+Body: {"success":true,"message":"Access rights fetched successfully","data":[{"id":1,"role_id":88945,"permission_for":"blog_management","view":1,"can_create":1,"can_update":1,"can_delete":1,"can_share":1,"can_send":1,"can_add_btn":0},{"id":2,"role_id":88945,"permission_for":"header_management","view":1,"c
+POST /getHeaderLinks?centerCode=HQ => 200
+Headers: {}
+Payload: {"center_code": "HQ", "session_id": "3f5244d7ca4f5e29def0dfbf51d15a91e38d96a0791a13a250c83437de074ee6", "role": "88946", "Login_Name": "Pranav", "User_ID": "Pranav", "centerCode": "HQ"}
+Body: {"success":true,"links":[{"id":265,"title":"Home","link":"http://45.118.49.243/form?formName=NielitMain&center=HQ","link_type":"custom","form_id":null,"blog_id":null,"display_order":1,"is_active":1,"open_in_new_tab":0,"parent_id":null,"center_code":"[\"HQ\"]","menu_type":"menu","submenus":[]},{"id":
+POST /custom-forms/get-all without bearer but with browser session headers
+Status: 401
+Body: {"message":"No token provided"}

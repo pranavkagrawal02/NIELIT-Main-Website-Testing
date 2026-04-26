@@ -1,0 +1,124 @@
+---
+[2026-04-26T21:26:14.997342] SKIPPED
+No payload files found yet. Add .txt or .payload files to enable this area.
+---
+[2026-04-26T21:30:47.886494] XSS payload probe results
+Loaded 13 XSS payloads.
+Testing representative payloads against custom-forms/get id field.
+Payload: <script>alert(1)</script>
+Status: 404
+Body: {"success":false,"message":"Form not found"}
+Payload: "><img src=x onerror=alert(1)>
+Status: 404
+Body: {"success":false,"message":"Form not found"}
+Payload: <svg/onload=alert(1)>
+Status: 404
+Body: {"success":false,"message":"Form not found"}
+Payload: javascript:alert(1)
+Status: 404
+Body: {"success":false,"message":"Form not found"}
+Payload: <body onload=alert('xss')>
+Status: 404
+Body: {"success":false,"message":"Form not found"}
+Payload: "><svg><script>alert(1)</script>
+Status: 404
+Body: {"success":false,"message":"Form not found"}
+Payload: ';alert(String.fromCharCode(88,83,83))//
+Status: 404
+Body: {"success":false,"message":"Form not found"}
+Payload: "><iframe src=javascript:alert(1)>
+Status: 404
+Body: {"success":false,"message":"Form not found"}
+---
+[2026-04-26T21:36:39.594539] XSS payload probe results
+Loaded 10 XSS payloads.
+Testing representative payloads against custom-forms/get id field.
+Payload: <script>alert(1)</script>
+Status: 404
+Body: {"success":false,"message":"Form not found"}
+Payload: "><img src=x onerror=alert(1)>
+Status: 404
+Body: {"success":false,"message":"Form not found"}
+Payload: <svg/onload=alert(1)>
+Status: 404
+Body: {"success":false,"message":"Form not found"}
+Payload: javascript:alert(1)
+Status: 404
+Body: {"success":false,"message":"Form not found"}
+Payload: <body onload=alert('xss')>
+Status: 404
+Body: {"success":false,"message":"Form not found"}
+Payload: "><svg><script>alert(1)</script>
+Status: 404
+Body: {"success":false,"message":"Form not found"}
+Payload: ';alert(String.fromCharCode(88,83,83))//
+Status: 404
+Body: {"success":false,"message":"Form not found"}
+Payload: "><iframe src=javascript:alert(1)>
+Status: 404
+Body: {"success":false,"message":"Form not found"}
+Control payload: valid id 12
+Status: 200
+Body: {"success":true,"data":{"id":12,"title":"Test Custom Form","description":"Form Validation","structure":[{"id":"field_1776233386806","type":"text","label":"First Name","required":true,"layout":"half","options":[]},{"id":"field_1776233387160","type":"text","label":"Last Name","required":false,"layout"
+---
+[2026-04-26T22:02:34.326229] XSS payload probe results
+Loaded 10 XSS payloads.
+Testing representative payloads against custom-forms/get id field.
+Payload: <script>alert(1)</script>
+Status: 404
+Body: {"success":false,"message":"Form not found"}
+Payload: "><img src=x onerror=alert(1)>
+Status: 404
+Body: {"success":false,"message":"Form not found"}
+Payload: <svg/onload=alert(1)>
+Status: 404
+Body: {"success":false,"message":"Form not found"}
+Payload: javascript:alert(1)
+Status: 404
+Body: {"success":false,"message":"Form not found"}
+Payload: <body onload=alert('xss')>
+Status: 404
+Body: {"success":false,"message":"Form not found"}
+Payload: "><svg><script>alert(1)</script>
+Status: 404
+Body: {"success":false,"message":"Form not found"}
+Payload: ';alert(String.fromCharCode(88,83,83))//
+Status: 404
+Body: {"success":false,"message":"Form not found"}
+Payload: "><iframe src=javascript:alert(1)>
+Status: 404
+Body: {"success":false,"message":"Form not found"}
+Control payload: valid id 12
+Status: 200
+Body: {"success":true,"data":{"id":12,"title":"Test Custom Form","description":"Form Validation","structure":[{"id":"field_1776233386806","type":"text","label":"First Name","required":true,"layout":"half","options":[]},{"id":"field_1776233387160","type":"text","label":"Last Name","required":false,"layout"
+---
+[2026-04-26T22:03:45.875731] XSS payload probe results
+Loaded 10 XSS payloads.
+Testing representative payloads against custom-forms/get id field.
+Payload: <script>alert(1)</script>
+Status: 404
+Body: {"success":false,"message":"Form not found"}
+Payload: "><img src=x onerror=alert(1)>
+Status: 404
+Body: {"success":false,"message":"Form not found"}
+Payload: <svg/onload=alert(1)>
+Status: 404
+Body: {"success":false,"message":"Form not found"}
+Payload: javascript:alert(1)
+Status: 404
+Body: {"success":false,"message":"Form not found"}
+Payload: <body onload=alert('xss')>
+Status: 404
+Body: {"success":false,"message":"Form not found"}
+Payload: "><svg><script>alert(1)</script>
+Status: 404
+Body: {"success":false,"message":"Form not found"}
+Payload: ';alert(String.fromCharCode(88,83,83))//
+Status: 404
+Body: {"success":false,"message":"Form not found"}
+Payload: "><iframe src=javascript:alert(1)>
+Status: 404
+Body: {"success":false,"message":"Form not found"}
+Control payload: valid id 12
+Status: 200
+Body: {"success":true,"data":{"id":12,"title":"Test Custom Form","description":"Form Validation","structure":[{"id":"field_1776233386806","type":"text","label":"First Name","required":true,"layout":"half","options":[]},{"id":"field_1776233387160","type":"text","label":"Last Name","required":false,"layout"

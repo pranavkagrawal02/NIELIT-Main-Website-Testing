@@ -1,0 +1,5 @@
+[2026-04-22T10:14:42.641Z] POST /custom-forms/get-data - IDOR (access other form data) | pass | 
+[2026-04-22T10:14:42.700Z] POST /custom-forms/get - SQLi in id | fail | [2mexpect([22m[31mreceived[39m[2m).[22mtoContain[2m([22m[32mexpected[39m[2m) // indexOf[22m
+
+Expected value: [32m200[39m
+Received array: [31m[400, 401, 403, 404, 422, 500][39m

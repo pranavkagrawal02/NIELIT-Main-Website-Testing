@@ -1,0 +1,49 @@
+---
+[Summary]
+Day05 is structured for automated, modular security testing of the form builder and related APIs. The intent is to make it easy to add, run, and log tests for all major vulnerability areas, with a repeatable workflow that can be continued or extended in the future.
+
+[How to Run]
+1. Place test scripts or payloads in the relevant folders.
+2. Run: python day05_launcher.py
+3. Complete login in the browser (username, password auto-filled; enter OTP manually).
+4. Press Enter in the terminal to continue.
+5. Review results.txt in each folder for outputs.
+
+[Why This Structure]
+- Modular, easy to extend
+- All results logged
+- Repeatable workflow for future work
+
+Day 05 Testing History
+======================
+
+Log all activities, test cases executed, issues found, and important notes for Day 05 here.
+
+---
+
+---
+[Date: April 24, 2026]
+- Day 05 initialized. Checklist and README created.
+- Automated folder structure created for each test area.
+- Main runner script (run-all-tests.js) added for batch test execution.
+- Reference README.md files with resources and payloads added to each folder.
+- Result logging added: each test folder now generates results.txt after test runs.
+- Master Python test runner (master_test_runner.py) created for login and API testing.
+- Playwright script (playwright_login.py) added for browser-based login automation.
+- Unified launcher (day05_launcher.py) created to run Playwright login and main test runner in sequence.
+- Workflow and result checking instructions added to README.
+
+[Date: April 26, 2026]
+- Day05 launcher updated to support direct API-based execution by default.
+- Placeholder URLs replaced with the active NIELIT admin target discovered in Day04.
+- Master runner updated to use the real captcha, OTP, and login submission flow.
+- Playwright browser login script updated to use env-driven config and more tolerant selectors.
+- README refreshed with Day05 environment variables and current execution flow.
+- Public deployment bundle inspected and Day05 switched from the old `172.16.100.114:5000` assumption to the live `http://45.118.49.243/api` login flow.
+- Bearer-token auth added for `custom-forms` API checks.
+- Starter payload files added for XSS, file upload, script upload, and photo upload areas.
+- Unauthorized access probes expanded to include invalid bearer-token scenarios.
+- CSRF checks expanded to include cross-site Origin/Referer headers with a valid bearer token.
+- Payload loading updated to ignore `results.txt` contamination and only read real payload files.
+- Custom form testing updated to auto-discover a valid live form id from `custom-forms/get-all`.
+- Upload testing updated from inventory-only logging to real multipart execution probes against live upload endpoints.

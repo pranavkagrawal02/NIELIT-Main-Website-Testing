@@ -1,0 +1,8 @@
+valid-looking.jpg
+corrupted-header.jpg
+polyglot-image.html.jpg
+oversized-banner.png
+exif-script-payload.jpg
+animated-gif-test.gif
+double-extension-photo.php.png
+transparent-pixel.png

@@ -1,0 +1,54 @@
+Test: Login and OTP Review
+Status: Pending
+Scope: Authentication flow review
+Notes:
+- Record observations only with written authorization.
+- Add date, tester, evidence, and screenshots.
+======================================================================
+Run 1/3
+Timestamp: 2026-04-16T05:10:12.587Z
+Status: PASS
+Run time: 28 ms
+Page title: NIELIT
+Current URL: http://172.16.100.114:81/adminDashboard
+Cookies observed: 4
+Session cookie review:
+- _uid_x82 | httpOnly=true | secure=false | sameSite=Lax
+- _ga_track_id | httpOnly=false | secure=false | sameSite=Lax
+- _u_cache_hash | httpOnly=true | secure=false | sameSite=Lax
+- _fbs_st | httpOnly=true | secure=false | sameSite=Lax
+Warnings:
+- No obvious session flag issue observed on this page
+
+======================================================================
+Run 2/3
+Timestamp: 2026-04-16T05:10:12.814Z
+Status: PASS
+Run time: 33 ms
+Page title: NIELIT
+Current URL: http://172.16.100.114:81/adminDashboard
+Cookies observed: 4
+Session cookie review:
+- _uid_x82 | httpOnly=true | secure=false | sameSite=Lax
+- _ga_track_id | httpOnly=false | secure=false | sameSite=Lax
+- _u_cache_hash | httpOnly=true | secure=false | sameSite=Lax
+- _fbs_st | httpOnly=true | secure=false | sameSite=Lax
+Warnings:
+- No obvious session flag issue observed on this page
+
+======================================================================
+Run 3/3
+Timestamp: 2026-04-16T05:10:13.056Z
+Status: PASS
+Run time: 25 ms
+Page title: NIELIT
+Current URL: http://172.16.100.114:81/adminDashboard
+Cookies observed: 4
+Session cookie review:
+- _uid_x82 | httpOnly=true | secure=false | sameSite=Lax
+- _ga_track_id | httpOnly=false | secure=false | sameSite=Lax
+- _u_cache_hash | httpOnly=true | secure=false | sameSite=Lax
+- _fbs_st | httpOnly=true | secure=false | sameSite=Lax
+Warnings:
+- No obvious session flag issue observed on this page
+

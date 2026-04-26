@@ -1,0 +1,168 @@
+================================================================================
+ NIELIT ADMIN WEBSITE TESTING - CONSOLIDATED SUMMARY (DAY 1 - DAY 3)
+================================================================================
+
+Tester   : Pranav
+Targets  : http://45.118.49.243/adminLogin   (Day 1, Day 2)
+           http://172.16.100.114:81/adminLogin (Day 3)
+Tooling  : Node.js + Playwright (Day 1, Day 2), Python 3.12 + Playwright (Day 3)
+
+================================================================================
+ DAY 01 - ADMIN DASHBOARD FUNCTIONAL AUTOMATION
+================================================================================
+ Scope
+  * Blog Management public-view (eye icon) URL check
+  * Blog Management edit (pen icon) URL check
+  * Blog Archive image-view check
+  * Course Category -> Course tree export
+
+ What was done
+  * Built Playwright suites under Day01/scripts:
+      - blog-management-eye-test.js
+      - blog-management-edit-test.js
+      - blog-archive-image-test.js
+      - blog-all-tests.js (combined runner)
+      - course_category_tree.py (Python export)
+  * Each suite logs PASS / FLAGGED / SKIPPED per row and takes
+    screenshots only when flagged.
+  * Manual OTP step supported via "press ENTER after dashboard loads".
+
+ Results (key points)
+  * Blog Management eye suite: 2,332 rows scanned, almost all PASS.
+    Example FLAGGED: ID 2904 ("Admin-amp-Content-Creator-Different-Tab...")
+    - screenshot captured.
+  * Blog Management edit suite: completed, output in
+    Day01/screenshots_edit/blog-management-edit-results.txt.
+  * Blog Archive image suite: completed, output in
+    Day01/screenshots_archive/blog-archive-image-results.txt.
+  * Course Category tree exported to .txt + .json.
+  * A few early runs aborted with "Target page... has been closed"
+    (browser closed mid-run) - fixed by resume logic.
+
+ Status : COMPLETED - functional automation in place, artifacts saved.
+
+================================================================================
+ DAY 02 - AUTHENTICATED SECURITY REVIEW (AUTOMATED + MANUAL)
+================================================================================
+ Scope (from security-review-checklist.md)
+  * Auth & Session, OTP enforcement, cookie flags
+  * Request/Response review
+  * CSRF, XSS (reflected / stored / DOM)
+  * Security headers / misconfiguration
+  * (Plus manual checks of 26-item test matrix)
+
+ What was done
+  * Built passive review scripts under Day02/scripts:
+      - auth-session-review.js
+      - request-response-review.js
+      - csrf-review.js
+      - xss-review.js
+      - security-config-review.js
+      - run-day02-security.js   (multi-run driver, --runs=N)
+  * Manual: username/password brute-force style checks done by hand
+    (no dedicated report - covered as observations only).
+
+ Results (from Day02/TestResult/run-history.txt, 3 runs)
+  * Auth & Session Review        : PASS
+  * Request & Response Review    : PASS
+  * CSRF Review                  : PASS
+  * XSS Surface Review           : REVIEW (manual follow-up needed)
+  * Security Config Review       : REVIEW (manual follow-up needed)
+  * Full 26-item matrix (test-matrix.txt): status "Pending review and
+    evidence logging" for the items that require targeted payload
+    testing (SQLi, LFI/RFI, SSRF, XXE, IDOR, Open Redirect, etc.).
+
+ Manual username/password check
+  * Performed directly in the browser (no script, no saved report).
+  * Observations fed into Day 3 OTP testing.
+
+ Status : AUTOMATED PASSIVE REVIEW DONE; active payload testing and
+          XSS/Config items remain open for follow-up.
+
+================================================================================
+ DAY 03 - OTP / 2FA BRUTE-FORCE & RATE-LIMIT TESTING
+================================================================================
+ Scope : /adminLogin 2FA step - rate limit, lockout, input validation.
+
+ Tests executed
+  * Test 1 - OTP Rate-Limit Probe  (15:33 - 15:42, ~8.5 min)
+             100 random 8-digit OTPs.
+  * Test 2 - OTP Length-Ramp Probe (16:08 - 16:10, ~1.5 min)
+             Up to 100 wrong OTPs, 1-digit -> 10-digit, stop-on-block.
+
+ Key results
+  * Test 1: 100 wrong OTPs accepted, NO 429, NO lockout.
+  * Test 2: Blocked on 6th wrong 1-digit OTP with HTTP 429
+            -> "Your account is blocked... contact administrator."
+  * Two runs, same endpoint / user, ~35 min apart = OPPOSITE behaviour.
+  * Per-OTP counter works (5 wrong -> OTP invalidated).
+  * 1-digit OTPs accepted and consume attempt budget.
+  * Test 1 attempt #29 returned HTTP 200 + empty body (anomaly).
+  * Vite dev-mode error overlay visible (dev build on tested host).
+  * "5..4..3..2..1 attempts remaining" leaked to client.
+
+ Findings by severity
+  HIGH
+    * Inconsistent rate-limit behaviour between runs.
+    * No session lockout after per-OTP counter hits 0.
+    * No IP / session / user rate limit on /verifyOtp.
+    * Hard account block (admin-only unblock) -> targeted DoS.
+    * Username enumeration + lockout -> trivial DoS of any admin.
+  MEDIUM
+    * Remaining-attempts count disclosed to client.
+    * Short-length OTPs burn legit user's attempt budget.
+    * HTTP 200 + empty body on invalid OTP (state-machine bug).
+    * Dev build (Vite overlay) exposed.
+  INFO / OPEN
+    * "Resend Code" counter-reset behaviour not yet tested.
+    * 429 body = permanent block, no Retry-After / self-service.
+
+ Likely root cause of inconsistency
+  * Limiter appears bound to the current OTP lifecycle, not to
+    session / user / IP. Once the OTP is expired, later submissions
+    bypass the counter.
+
+ Status : HIGH RISK - fixes recommended before production rollout.
+
+================================================================================
+ CONSOLIDATED RECOMMENDATIONS (TOP PRIORITY)
+================================================================================
+  1. Rate-limit 2FA per session / user / IP, not per OTP record.
+  2. Replace permanent account block with temporary lockout +
+     exponential back-off + self-service unlock.
+  3. Reject malformed-length OTPs with HTTP 400 WITHOUT consuming
+     the user's attempt budget.
+  4. Stop disclosing remaining-attempts count to the client.
+  5. Rate-limit "Resend Code" (min interval + cap per session).
+  6. Invalidate session when per-OTP counter hits 0; force re-login.
+  7. Investigate HTTP 200 / empty-body anomaly on /verifyOtp.
+  8. Ship a production build - no Vite dev overlay, no HMR, no maps.
+  9. Close Day 2 open items: complete XSS and Security Config reviews,
+     and run active payload tests for the 26-item matrix (SQLi,
+     LFI/RFI, SSRF, XXE, IDOR, Open Redirect, Clickjacking, CORS).
+ 10. Re-run Day 1 flagged blog entry (ID 2904) after fix.
+
+================================================================================
+ OVERALL STATUS
+================================================================================
+  Day 1 : COMPLETED (functional automation + artifacts).
+  Day 2 : AUTOMATED PASSIVE REVIEW DONE; active tests pending.
+  Day 3 : HIGH-RISK FINDINGS on OTP / 2FA - fixes required.
+
+================================================================================
+ ARTIFACTS
+================================================================================
+  Day01/scripts/*.js, course_category_tree.py
+  Day01/screenshots*/blog-*-results.txt          (Day 1 logs)
+  Day02/scripts/*.js, run-day02-security.js
+  Day02/TestResult/run-history.txt               (Day 2 run log)
+  Day02/TestResult/test-matrix.txt               (open items)
+  Day02/security-review-checklist.md
+  Day03/scripts/otp_rate_limit_test.py
+  Day03/scripts/otp_length_ramp_test.py
+  Day03/TestResult/otp-rate-limit-report.txt
+  Day03/TestResult/otp-rate-limit-review.txt
+  Day03/TestResult/otp-length-ramp-report.txt
+  Day03/TestResult/otp-length-ramp-review.txt
+  Day03/TestResult/day03-summary.txt
+================================================================================

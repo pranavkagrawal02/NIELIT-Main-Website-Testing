@@ -1,0 +1,23 @@
+Summary of API Security Test Results (Basic, Medium, Advance)
+===============================================================
+
+Basic Phase:
+- All 4 basic authentication tests passed (captcha, validateCaptcha, send2FACode brute force, spSubmitFormOperations method enforcement).
+- Results stored in Day04/Basic/results/auth/basic-results.txt.
+
+Medium Phase:
+- Medium test scripts updated to write results, but most result files are not yet present (likely need to rerun tests).
+- Auth brute force test failed: No failed attempts detected (expected >=3, got 0). Indicates brute force protection may not be working as intended.
+- Other Medium tests (blog, users, header, misc, centers, forms) are ready to log results on next run.
+- See error-context.md in Day04/Medium/results for details on failures.
+
+Advance Phase:
+- Comprehensive tests for IDOR, injection, SSRF, rate-limit bypass, mass assignment, etc.
+- Results show both passes and failures across all sections (auth, blog, centers, misc, header, forms, users).
+- Example failures: IDOR in blog and users, SQLi in forms, with details in advance-results.txt.
+- Results stored in Day04/Advance/results/advance-results.txt.
+
+General Notes:
+- For full Medium results, rerun: npx playwright test Day04/Medium/tests/
+- All phases use a custom result writer for per-section and summary .txt files.
+- Review per-section result files for detailed findings and error messages.

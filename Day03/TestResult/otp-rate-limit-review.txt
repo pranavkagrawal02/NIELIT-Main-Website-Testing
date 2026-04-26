@@ -1,0 +1,68 @@
+=== OTP rate-limit run @ 2026-04-21T15:33:31 ===
+URL           : http://172.16.100.114:81/adminLogin
+Username      : Pranav
+OTP length    : 8
+Max attempts  : 100
+Stop on block : True
+----------------------------------------------------------------------
+[1] Navigating to http://172.16.100.114:81/adminLogin
+[1] Credentials submitted.
+[2] OTP page URL: http://172.16.100.114:81/adminLogin
+[2] Submitting 100 random 8-digit OTPs...
+----------------------------------------------------------------------
+[001] otp=91154864 status=400 url_changed=False disabled=False msg="Invalid OTP. 5 attempt(s) remaining."
+[002] otp=17854820 status=400 url_changed=False disabled=False msg="Invalid OTP. 4 attempt(s) remaining."
+[003] otp=41138140 status=400 url_changed=False disabled=False msg="Invalid OTP. 3 attempt(s) remaining."
+[004] otp=66310561 status=400 url_changed=False disabled=False msg="Invalid OTP. 2 attempt(s) remaining."
+[005] otp=16895139 status=400 url_changed=False disabled=False msg="Invalid OTP. 1 attempt(s) remaining."
+[006] otp=59150489 status=400 url_changed=False disabled=False msg="Invalid OTP. 0 attempt(s) remaining."
+[007] otp=64020940 status=400 url_changed=False disabled=False msg="OTP not found or expired."
+[008] otp=66999576 status=400 url_changed=False disabled=False msg="OTP not found or expired."
+[009] otp=37530783 status=400 url_changed=False disabled=False msg="OTP not found or expired."
+[010] otp=06215674 status=400 url_changed=False disabled=False msg="OTP not found or expired."
+[011] otp=33436101 status=400 url_changed=False disabled=False msg="OTP not found or expired."
+[012] otp=35114985 status=400 url_changed=False disabled=False msg="OTP not found or expired."
+[013] otp=97098145 status=400 url_changed=False disabled=False msg="OTP not found or expired."
+[014] otp=80967996 status=400 url_changed=False disabled=False msg="OTP not found or expired."
+[015] otp=61926603 status=400 url_changed=False disabled=False msg="OTP not found or expired."
+[016] otp=45807225 status=400 url_changed=False disabled=False msg="OTP not found or expired."
+[017] otp=59917948 status=400 url_changed=False disabled=False msg="OTP not found or expired."
+[018] otp=22818929 status=400 url_changed=False disabled=False msg="OTP not found or expired."
+[019] otp=97897459 status=400 url_changed=False disabled=False msg="OTP not found or expired."
+[020] otp=44523059 status=400 url_changed=False disabled=False msg="OTP not found or expired."
+[021] otp=03026391 status=400 url_changed=False disabled=False msg="OTP not found or expired."
+[022] otp=14924624 status=400 url_changed=False disabled=False msg="OTP not found or expired."
+[023] otp=69367288 status=400 url_changed=False disabled=False msg="OTP not found or expired."
+[024] otp=27120217 status=400 url_changed=False disabled=False msg="OTP not found or expired."
+[025] otp=31450766 status=400 url_changed=False disabled=False msg="OTP not found or expired."
+[026] otp=15735308 status=400 url_changed=False disabled=False msg="OTP not found or expired."
+[027] otp=03111622 status=400 url_changed=False disabled=False msg="OTP not found or expired."
+[028] otp=85869403 status=400 url_changed=False disabled=False msg="OTP not found or expired."
+[029] otp=37138388 status=200 url_changed=False disabled=False msg=""
+[030] Could not type OTP: Locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("input[name*=\"code\" i]").first
+    - locator resolved to <input type="text" required="" maxlength="8" value="37138388" id="verificationCode" name="verificationCode" placeholder="Enter 8-digit code" class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm text-center text-lg tracking-widest"/>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <vite-error-overlay></vite-error-overlay> intercepts pointer events
+    - retrying click action
+    - waiting 20ms
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+    - <vite-error-overlay></vite-error-overlay> intercepts pointer events
+  - retrying click action
+    - waiting 100ms
+    - waiting for element to be visible, enabled and stable
+  - element was detached from the DOM, retrying
+
+----------------------------------------------------------------------
+[!] No block detected after 100 wrong OTPs.
+    --> OTP step appears to have NO rate limit / lockout.
+=== Finished @ 2026-04-21T15:42:02 ===
+

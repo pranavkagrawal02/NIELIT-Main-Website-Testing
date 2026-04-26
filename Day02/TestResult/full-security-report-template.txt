@@ -1,0 +1,60 @@
+Full Security Review Report Template
+
+Project:
+Target:
+Date:
+Tester:
+Authorization confirmed: Yes/No
+
+1. Executive Summary
+- Overall posture:
+- High-risk findings:
+- Medium-risk findings:
+- Low-risk findings:
+
+2. Test Coverage
+- Authentication
+- Session management
+- Access control
+- Input validation
+- Security headers
+- Error handling
+- File handling
+- Cross-origin behavior
+
+3. Finding Template
+Title:
+Category:
+Affected area:
+Severity:
+Evidence:
+Observed behavior:
+Security impact:
+Recommendation:
+Retest status:
+
+4. Categories to review
+- CSRF
+- XSS
+- Stored XSS
+- Reflected XSS
+- DOM-based XSS
+- SQL Injection
+- Command Injection
+- LFI
+- RFI
+- Directory Traversal
+- Broken Authentication
+- Broken Access Control
+- IDOR
+- Session Hijacking
+- Sensitive Data Exposure
+- Security Misconfiguration
+- CORS Misconfiguration
+- Clickjacking
+- Open Redirect
+- Business Logic Flaws
+- SSRF
+- XXE
+- Insecure Deserialization
+- Prototype Pollution

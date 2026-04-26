@@ -1,0 +1,28 @@
+=== OTP length-ramp run @ 2026-04-21T16:08:38 ===
+URL           : http://172.16.100.114:81/adminLogin
+Username      : Pranav
+Total attempts: 100 (10 per length, lengths 1..10)
+Stop on block : True
+----------------------------------------------------------------------
+[1] Navigating to http://172.16.100.114:81/adminLogin
+[1] Credentials submitted.
+[2] OTP page URL: http://172.16.100.114:81/adminLogin
+----------------------------------------------------------------------
+[001] len= 1 sent=8          typed=8          status=400 url_changed=False disabled=False msg="Invalid OTP. 5 attempt(s) remaining."
+[002] len= 1 sent=0          typed=0          status=400 url_changed=False disabled=False msg="Invalid OTP. 5 attempt(s) remaining. | Invalid OTP. 4 attempt(s) remaining."
+[003] len= 1 sent=4          typed=4          status=400 url_changed=False disabled=False msg="Invalid OTP. 5 attempt(s) remaining. | Invalid OTP. 4 attempt(s) remaining. | Invalid OTP. 3 attempt(s) remaining."
+[004] len= 1 sent=2          typed=2          status=400 url_changed=False disabled=False msg="Invalid OTP. 5 attempt(s) remaining. | Invalid OTP. 4 attempt(s) remaining. | Invalid OTP. 3 attempt(s) remaining. | Invalid OTP. 2 attempt(s) remaining."
+[005] len= 1 sent=8          typed=8          status=400 url_changed=False disabled=False msg="Invalid OTP. 5 attempt(s) remaining. | Invalid OTP. 4 attempt(s) remaining. | Invalid OTP. 3 attempt(s) remaining. | Invalid OTP. 2 attempt(s) remaining. | Invalid OTP. 1 attempt(s) remaining."
+[006] len= 1 sent=9          typed=9          status=429 url_changed=False disabled=False msg="Invalid OTP. 5 attempt(s) remaining. | Invalid OTP. 4 attempt(s) remaining. | Invalid OTP. 3 attempt(s) remaining. | Invalid OTP. 2 attempt(s) remaining. | Invalid OTP. 1 attempt(s) remaining. | Your "
+    >> BLOCK / LIMIT SIGNAL on attempt #6
+----------------------------------------------------------------------
+PER-LENGTH SUMMARY
+----------------------------------------------------------------------
+len= 1  attempts=  6  statuses={400:5, 429:1}
+           msg x4: Invalid OTP. 5 attempt(s) remaining. | Invalid OTP. 4 attempt(s) remaining. | In
+           msg x1: Invalid OTP. 5 attempt(s) remaining.
+           msg x1: Invalid OTP. 5 attempt(s) remaining. | Invalid OTP. 4 attempt(s) remaining.
+----------------------------------------------------------------------
+[+] First block/limit signal at attempt #6.
+=== Finished @ 2026-04-21T16:10:24 ===
+

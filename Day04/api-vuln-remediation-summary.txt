@@ -1,0 +1,69 @@
+API Security Vulnerabilities and Resolutions
+===========================================
+
+1. Medium Phase
+Vulnerability:
+
+POST /send2FACode (Brute force not blocked)
+URL: http://172.16.100.114:5000/send2FACode
+Issue: The test expected at least 3 failed attempts (e.g., 401, 429, 400) but received 0, meaning brute force protection is likely missing or not enforced.
+How to Resolve:
+- Implement rate limiting and account lockout after several failed attempts.
+- Return 429 (Too Many Requests) or temporarily block the user/IP after repeated failures.
+- Log brute force attempts for monitoring.
+
+2. Advance Phase
+Vulnerability 1:
+
+POST /getAllBlogs (Mass assignment)
+URL: http://172.16.100.114:5000/getAllBlogs
+Issue: The API accepted unexpected fields like isAdmin and role, which could allow privilege escalation.
+How to Resolve:
+- Use allow-lists (whitelists) for accepted fields in request bodies.
+- Ignore or reject any extra/unexpected fields.
+- Validate and sanitize all input data.
+
+Vulnerability 2:
+
+POST /ImageDataArchive (IDOR - Insecure Direct Object Reference)
+URL: http://172.16.100.114:5000/ImageDataArchive
+Issue: The test tried to access another user's image by manipulating IDs. The API did not return the expected 200, indicating possible unauthorized access or improper error handling.
+How to Resolve:
+- Enforce authorization checks: Ensure users can only access resources they own.
+- Validate object ownership before returning data.
+- Return 403 Forbidden for unauthorized access attempts.
+
+Vulnerability 3:
+
+POST /getEmployees (IDOR)
+URL: http://172.16.100.114:5000/getEmployees
+Issue: The test attempted to access another user's data. The API did not return the expected 400, indicating possible unauthorized access.
+How to Resolve:
+- Implement strict access control checks.
+- Ensure users can only access their own records.
+- Return 403 Forbidden for unauthorized access.
+
+Vulnerability 4:
+
+POST /custom-forms/get (SQL Injection in id)
+URL: http://172.16.100.114:5000/custom-forms/get
+Issue: The test sent a payload like id: "1 OR 1=1". The API did not return the expected 200, indicating possible SQL injection vulnerability or improper error handling.
+How to Resolve:
+- Use parameterized queries or ORM methods to prevent SQL injection.
+- Validate and sanitize all input, especially IDs and query parameters.
+- Never concatenate user input directly into SQL queries.
+
+Summary Table
+-------------
+
+| API Endpoint           | Vulnerability Type | How to Fix (Summary)                       |
+|-----------------------|--------------------|--------------------------------------------|
+| /send2FACode          | Brute force        | Add rate limiting, lockout, log attempts   |
+| /getAllBlogs          | Mass assignment    | Whitelist fields, validate input           |
+| /ImageDataArchive     | IDOR               | Enforce ownership checks, return 403       |
+| /getEmployees         | IDOR               | Enforce access control, return 403         |
+| /custom-forms/get     | SQL Injection      | Use parameterized queries, validate input  |
+
+If you want code samples or specific implementation guidance for any of these, let me know the backend language/framework and I’ll provide a secure pattern.
+
+GPT-4.1 • 0x

@@ -1,0 +1,21 @@
+---
+[2026-04-26T21:26:15.080930] Misc security smoke
+POST /clear-redis-cache without authenticated session
+Status: 500
+Body: {"success":false,"error":"Internal Server Error"}
+GET /adminDashboard without authenticated session => 200
+Body: <!DOCTYPE html> <html lang="en">   <head>     <meta charset="utf-8" />     <link rel="icon" href="/favicon.ico" />     <meta name="viewport" content="width=device-width, initial-scale=1" />     <meta 
+---
+[2026-04-26T21:30:47.956801] Misc security smoke
+POST /clear-redis-cache without authenticated session
+Status: 401
+Body: {"message":"No token provided"}
+GET /adminDashboard without authenticated session => 200
+Body: <!DOCTYPE html> <html lang="en">   <head>     <meta charset="utf-8" />     <link rel="icon" href="/favicon.ico" />     <meta name="viewport" content="width=device-width, initial-scale=1" />     <meta 
+---
+[2026-04-26T22:03:46.591523] Misc security smoke
+POST /clear-redis-cache without authenticated session
+Status: 401
+Body: {"message":"No token provided"}
+GET /adminDashboard without authenticated session => 200
+Body: <!DOCTYPE html> <html lang="en">   <head>     <meta charset="utf-8" />     <link rel="icon" href="/favicon.ico" />     <meta name="viewport" content="width=device-width, initial-scale=1" />     <meta 

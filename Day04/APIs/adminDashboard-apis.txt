@@ -1,0 +1,237 @@
+# adminDashboard - API Inventory
+# Populated by Day04/scripts/discover-apis.js (--app=adminDashboard)
+#
+# Format per entry:
+#   ## Section: <menu / module name>
+#   - <METHOD> <path>   -> <status>   (<short purpose>)
+#       Trigger    : <UI action that fires it>
+#       Auth       : <cookie / bearer / none>
+#       Req body   : <summary or "-">
+#       Resp body  : <summary>
+#
+# (empty - run discovery to fill)
+
+# --- Discovery session 2026-04-22T08:32:45.675Z (adminDashboard) ---
+
+# --- Discovery session 2026-04-22T08:35:41.786Z (adminDashboard) ---
+## Section: login
+- POST http://172.16.100.114:5000/captcha   -> 200
+    Trigger    : page=http://172.16.100.114/adminLogin
+    Req  body  : -
+    Resp body  : {"success":true,"captchaId":"eb335cf0624fe95c8ade435546cbaeb8","question":"5 + 4 = ?"}
+## Section: login
+- POST http://172.16.100.114:5000/api/validateCaptcha   -> 200
+    Trigger    : page=http://172.16.100.114/adminLogin
+    Req  body  : {"captchaId":"eb335cf0624fe95c8ade435546cbaeb8","answer":"9"}
+    Resp body  : {"success":true,"message":"CAPTCHA validated successfully"}
+## Section: login
+- POST http://172.16.100.114:5000/getEmailByUsername_id   -> 200
+    Trigger    : page=http://172.16.100.114/adminLogin
+    Req  body  : {"username":"Pranav"}
+    Resp body  : {"success":true,"eid":175,"email":"jrp-sw02@nielit.ac.in","username":"Pranav"}
+## Section: login
+- POST http://172.16.100.114:5000/send2FACode   -> 200
+    Trigger    : page=http://172.16.100.114/adminLogin
+    Req  body  : {"email":"jrp-sw02@nielit.ac.in","username":"Pranav","password":"nielit@123456","type":"login_verification"}
+    Resp body  : {"success":true,"message":"Verification code sent to your email"}
+## Section: login
+- POST http://172.16.100.114:5000/verify2FACode   -> 200
+    Trigger    : page=http://172.16.100.114/adminLogin
+    Req  body  : {"email":"jrp-sw02@nielit.ac.in","code":"13815116","username":"Pranav","type":"login_verification"}
+    Resp body  : {"success":true,"message":"OTP verified successfully"}
+## Section: login
+- POST http://172.16.100.114:5000/spSubmitFormOperations   -> 200
+    Trigger    : page=http://172.16.100.114/adminLogin
+    Req  body  : {"User_ID":"Pranav","Password":"nielit@123456","Captcha":"9","captchaId":"eb335cf0624fe95c8ade435546cbaeb8","verification_code":"13815116","email":"jrp-sw02@nielit.ac.in","FormName":"Admin_Login","buttontype":"saveandnext","label":"Login","formid":148,"formaction":"insert"}
+    Resp body  : {"v_data_status":{"status":"success","session":[{"action":"create","attributes":[{"attrib_name":"session_id","attrib_value":"f864f850c1079614d08fbb5c39403e3708f8dac31b2fe7b8d6bf0188d0ce0a91"},{"attrib_name":"time","attrib_value":60},{"attrib_name":"center_code","attrib_value":"HQ"},{"attrib_name":"L...
+## Section: login
+- POST http://172.16.100.114:5000/AllCategories   -> 200
+    Trigger    : page=http://172.16.100.114/adminDashboard
+    Req  body  : -
+    Resp body  : {"success":true,"data":[{"display_value":"Banner","category":"NIELITMainSlider"},{"display_value":"Circular","category":"circular"},{"display_value":"Gallery","category":"NIELITMainGallery"},{"display_value":"General","category":"General"},{"display_value":"Marquee","category":"NIELITMainImageScroll...
+## Section: login
+- POST http://172.16.100.114:5000/checkTempPwd   -> 200
+    Trigger    : page=http://172.16.100.114/adminDashboard
+    Req  body  : {"center_code":"HQ","session_id":"f864f850c1079614d08fbb5c39403e3708f8dac31b2fe7b8d6bf0188d0ce0a91","role":"88945","Login_Name":"Pranav","User_ID":"Pranav"}
+    Resp body  : {"success":true,"tempPwd":0}
+## Section: login
+- POST http://172.16.100.114:5000/getAllFormName   -> 200
+    Trigger    : page=http://172.16.100.114/adminDashboard
+    Req  body  : -
+    Resp body  : {"success":true,"data":[{"FP_ID":1,"FP_Name":"success","FP_Title":"Successfully Submitted","FP_Desc":"Displayed on Successful Submission","IS_Active":"1"},{"FP_ID":2,"FP_Name":"Error","FP_Title":"Error","FP_Desc":"Page to be Displayed on Failure","IS_Active":"1"},{"FP_ID":5,"FP_Name":"Create_Group",...
+## Section: login
+- POST http://172.16.100.114:5000/getHeaderLinks?centerCode=HQ   -> 200
+    Trigger    : page=http://172.16.100.114/adminDashboard
+    Req  body  : {"centerCode":"HQ","session_id":"f864f850c1079614d08fbb5c39403e3708f8dac31b2fe7b8d6bf0188d0ce0a91","role":"88945","Login_Name":"Pranav","User_ID":"Pranav","center_code":"HQ"}
+    Resp body  : {"success":true,"links":[{"id":265,"title":"Home","link":"/","link_type":"custom","form_id":null,"blog_id":null,"display_order":1,"is_active":1,"open_in_new_tab":0,"parent_id":null,"center_code":"[\"HQ\"]","menu_type":"menu","submenus":[]},{"id":266,"title":"About us","link":"","link_type":"custom",...
+## Section: login
+- POST http://172.16.100.114:5000/getAllBlogs   -> 200
+    Trigger    : page=http://172.16.100.114/adminDashboard
+    Req  body  : {"centerCode":"HQ","session_id":"f864f850c1079614d08fbb5c39403e3708f8dac31b2fe7b8d6bf0188d0ce0a91","role":"88945","Login_Name":"Pranav","User_ID":"Pranav","center_code":"HQ"}
+    Resp body  : {"message":"Blogs fetched successfully","totalCount":1213,"allowedCategories":[{"value":"NIELITMainSlider","display_value":"Banner"},{"value":"NIELITMainGallery","display_value":"Gallery"},{"value":"NIELITMainRecruitments","display_value":"Recruitments"},{"value":"General","display_value":"General"}...
+## Section: adminDashboard
+- GET http://172.16.100.114:5000/getAllForms   -> 200
+    Trigger    : page=http://172.16.100.114/adminDashboard
+    Req  body  : -
+    Resp body  : {"data":[{"FP_ID":1,"FP_Name":"success","open_access":"Y","Form_Group":null,"FP_Title":"Successfully Submitted","FP_Desc":"Displayed on Successful Submission","FP_Tags":"success","Menu_ID":1,"Submit_ID":1,"FP_Type":"1","IS_Deleted":{"type":"Buffer","data":[0]},"IS_Active":"1","Visibility_Condition":...
+## Section: adminDashboard
+- GET http://172.16.100.114:5000/getAllComponentTypes   -> 200
+    Trigger    : page=http://172.16.100.114/adminDashboard
+    Req  body  : -
+    Resp body  : [{"component_ID":1,"Component_Type":"button","Component_Read_Only":{"type":"Buffer","data":[0]},"Component_Mandatory":{"type":"Buffer","data":[0]},"Creation_Date":"2018-03-13T04:58:27.000Z","Created_By":"ADMIN","Validation_required":"N"},{"component_ID":4,"Component_Type":"Captcha","Component_Read_O...
+## Section: adminDashboard
+- GET http://172.16.100.114:5000/form/22   -> 200
+    Trigger    : page=http://172.16.100.114/adminDashboard
+    Req  body  : -
+    Resp body  : {"success":true,"data":{"FP_ID":22,"FP_Name":"Candidate_Result","open_access":null,"Form_Group":null,"FP_Title":"Result","FP_Desc":"Description of Result","FP_Tags":"Tag For Result","Menu_ID":1,"Submit_ID":1,"FP_Type":"1","IS_Deleted":{"type":"Buffer","data":[0]},"IS_Active":"1","Visibility_Conditio...
+## Section: adminDashboard
+- GET http://172.16.100.114:5000/groups   -> 200
+    Trigger    : page=http://172.16.100.114/adminDashboard
+    Req  body  : -
+    Resp body  : {"success":true,"message":"Groups retrieved successfully","data":[{"Group_ID":10107,"Group_Name":"aplicants_type_details_review","Group_Display":" Applicant Type Details","Group_Type":"General","Group_Labelling":"0","Created_By":"ADMIN","Creation_Date":"2018-04-12T09:55:38.000Z"},{"Group_ID":10444,"...
+## Section: adminDashboard
+- GET http://172.16.100.114:5000/group-components/10003   -> 200
+    Trigger    : page=http://172.16.100.114/adminDashboard
+    Req  body  : -
+    Resp body  : {"success":true,"message":"Components retrieved successfully","data":[{"Display_Order":1,"Component_Size":"50","Component_Align":"Left","Component_ReadOnly":"1","Component_Mandatory":"0","Component_Compare_Message":"0","Component_Is_Visible":{"type":"Buffer","data":[1]},"Component_Font_Size":14,"Lab...
+## Section: adminDashboard
+- POST http://172.16.100.114:5000/get-centers   -> 401
+    Trigger    : page=http://172.16.100.114/adminDashboard
+    Req  body  : {"center_code":"HQ","session_id":"db52433fb0200d9c66b379a9cac686b2f880017f5580a4dbdac9fa7451ae2434","role":"88945","Login_Name":"Pranav","User_ID":"Pranav"}
+    Resp body  : {"message":"Unauthorized: Missing secure cookie"}
+## Section: adminDashboard
+- POST http://172.16.100.114:5000/getPendingContent   -> 200
+    Trigger    : page=http://172.16.100.114/adminDashboard
+    Req  body  : {"centerCode":"HQ","sortField":"Creation_Date","sortDirection":"desc","center_code":"HQ","session_id":"db52433fb0200d9c66b379a9cac686b2f880017f5580a4dbdac9fa7451ae2434","role":"88945","Login_Name":"Pranav","User_ID":"Pranav"}
+    Resp body  : {"pendingContent":[{"ID":1540,"content_id":1540,"ListId":null,"title":"<p>testing</p>","Image":[],"Centre":["HQ"],"Link":null,"contentCategory":"Recruitments","date_of_expiry":null,"Created_By":"abcTest","Creation_Date":"2026-04-19T18:30:00.000Z","Updated_By":null,"Updation_Date":"2026-04-20T06:34:0...
+## Section: adminDashboard
+- POST http://172.16.100.114:5000/getEmployees   -> 401
+    Trigger    : page=http://172.16.100.114/adminDashboard
+    Req  body  : {"Center":"HQ","sessionId":"db52433fb0200d9c66b379a9cac686b2f880017f5580a4dbdac9fa7451ae2434","UpdatedBy":"Pranav","role":"88945","center_code":"HQ","session_id":"db52433fb0200d9c66b379a9cac686b2f880017f5580a4dbdac9fa7451ae2434","Login_Name":"Pranav","User_ID":"Pranav"}
+    Resp body  : {"message":"Unauthorized: Missing secure cookie"}
+## Section: adminDashboard
+- POST http://172.16.100.114:5000/getDepartments   -> 401
+    Trigger    : page=http://172.16.100.114/adminDashboard
+    Req  body  : {"center_code":"HQ","session_id":"db52433fb0200d9c66b379a9cac686b2f880017f5580a4dbdac9fa7451ae2434","role":"88945","Login_Name":"Pranav","User_ID":"Pranav"}
+    Resp body  : {"message":"Unauthorized: Missing secure cookie"}
+## Section: adminDashboard
+- POST http://172.16.100.114:5000/getSections   -> 401
+    Trigger    : page=http://172.16.100.114/adminDashboard
+    Req  body  : {"center_code":"HQ","session_id":"db52433fb0200d9c66b379a9cac686b2f880017f5580a4dbdac9fa7451ae2434","role":"88945","Login_Name":"Pranav","User_ID":"Pranav"}
+    Resp body  : {"message":"Unauthorized: Missing secure cookie"}
+## Section: adminDashboard
+- POST http://172.16.100.114:5000/getAllCenter?center_code=HQ   -> 401
+    Trigger    : page=http://172.16.100.114/adminDashboard
+    Req  body  : {"center_code":"HQ","session_id":"db52433fb0200d9c66b379a9cac686b2f880017f5580a4dbdac9fa7451ae2434","role":"88945","Login_Name":"Pranav","User_ID":"Pranav"}
+    Resp body  : {"message":"Unauthorized: Missing secure cookie"}
+## Section: adminDashboard
+- POST http://172.16.100.114:5000/custom-forms/get-all   -> 200
+    Trigger    : page=http://172.16.100.114/adminDashboard
+    Req  body  : {"centerCode":"HQ"}
+    Resp body  : {"success":true,"data":[{"id":16,"title":"teting new updates","description":"tetsing only &amp;amp;amp;amp; taking course details","center":"HQ","is_active":1,"created_at":"2026-04-13T08:50:01.000Z"},{"id":15,"title":"delhi center form","description":"fff","center":"DEL","is_active":1,"created_at":"...
+## Section: adminDashboard
+- POST http://172.16.100.114:5000/custom-forms/get   -> 200
+    Trigger    : page=http://172.16.100.114/adminDashboard
+    Req  body  : {"id":16}
+    Resp body  : {"success":true,"data":{"id":16,"title":"teting new updates","description":"tetsing only &amp;amp;amp;amp; taking course details","structure":[{"id":"field_1776069476204","type":"text","label":"L Name","layout":"quarter","options":[],"required":true},{"id":"field_1776069387101","type":"text","label"...
+## Section: adminDashboard
+- POST http://172.16.100.114:5000/custom-forms/get-data   -> 200
+    Trigger    : page=http://172.16.100.114/adminDashboard
+    Req  body  : {"form_id":11,"page":1,"limit":20}
+    Resp body  : {"success":true,"data":[],"pagination":{"total":0,"page":1,"limit":20,"totalPages":0}}
+## Section: adminDashboard
+- POST http://172.16.100.114:5000/blog-archive   -> 200
+    Trigger    : page=http://172.16.100.114/adminDashboard
+    Req  body  : {}
+    Resp body  : [{"id":2,"contentId":433,"title":"<p>testing the content hi iam fine herer&nbsp;<br></p>","contentText":"<p>testing the contentvvv<br></p>","contentCategory":"NIELITMainSlider","Centre":"DEL","blogName":"testing-the-content-433","ownerCenter":"DEL","Creation_Date":"2025-07-17 14:44:02.000","Updation...
+## Section: adminDashboard
+- POST http://172.16.100.114:5000/ImageDataArchive   -> 200
+    Trigger    : page=http://172.16.100.114/adminDashboard
+    Req  body  : {"imagedata":[6686]}
+    Resp body  : [{"doc_id":6686,"doc":"data:image/jpeg;base64,iVBORw0KGgoAAAANSUhEUgAAANgAAADpCAMAAABx2AnXAAABTVBMVEX39/dhdHxKYGj81bt4OTtJXGNCU1lHNDVCVl36+vr+/f1Wa3Rjdn73+fr/2L1ccHgvREnmqIM6VF0vicX/3MHw8fFBWWJGPT91MzVSaHH807c4UlxDLzDvu5vU2Nk6UFje4eI4HyHc0dFwKCuRnaLCyMqkrrLn6eo/Kiv72sT65NYvREtzgoiAjpS+xMeMmZ6ttbhoWl...
+## Section: adminDashboard
+- POST http://172.16.100.114:5000/fetchRejectedContent   -> 401
+    Trigger    : page=http://172.16.100.114/adminDashboard
+    Req  body  : {"center_code":"HQ","session_id":"db52433fb0200d9c66b379a9cac686b2f880017f5580a4dbdac9fa7451ae2434","role":"88945","Login_Name":"Pranav","User_ID":"Pranav"}
+    Resp body  : {"message":"Unauthorized: Missing secure cookie"}
+## Section: adminDashboard
+- POST http://172.16.100.114:5000/getMenuInfo   -> 401
+    Trigger    : page=http://172.16.100.114/adminDashboard
+    Req  body  : {"center_code":"HQ","language":"English","session_id":"db52433fb0200d9c66b379a9cac686b2f880017f5580a4dbdac9fa7451ae2434","role":"88945","Login_Name":"Pranav","User_ID":"Pranav"}
+    Resp body  : {"message":"Unauthorized: Missing secure cookie"}
+## Section: adminDashboard
+- POST http://172.16.100.114:5000/getCenterInfo   -> 200
+    Trigger    : page=http://172.16.100.114/adminDashboard
+    Req  body  : {"center_code":"HQ","session_id":"db52433fb0200d9c66b379a9cac686b2f880017f5580a4dbdac9fa7451ae2434","role":"88945","Login_Name":"Pranav","User_ID":"Pranav"}
+    Resp body  : {"success":true,"data":{"mas_nielit_center_id":2,"center_code":"HQ","center_name":"NIELIT HQ Dwarka","address":"Dwarka Sec 8, Delhi","center_state":"29","center_city":"New Delhi","centre_district":"11","center_mobile":"8744833964","center_email":"nielithq@nielit.gov.in","parent_center":"null","creat...
+## Section: adminDashboard
+- POST http://172.16.100.114:5000/getEmployeeCategoryRights   -> 500
+    Trigger    : page=http://172.16.100.114/adminDashboard
+    Req  body  : {"centerCode":"HQ","center_code":"HQ","session_id":"db52433fb0200d9c66b379a9cac686b2f880017f5580a4dbdac9fa7451ae2434","role":"88945","Login_Name":"Pranav","User_ID":"Pranav"}
+    Resp body  : {"success":false,"message":"Internal server error"}
+## Section: adminDashboard
+- POST http://172.16.100.114:5000/getComponentLabels   -> 200
+    Trigger    : page=http://172.16.100.114/adminDashboard
+    Req  body  : {"language":"English","center_code":"HQ","session_id":"db52433fb0200d9c66b379a9cac686b2f880017f5580a4dbdac9fa7451ae2434","role":"88945","Login_Name":"Pranav","User_ID":"Pranav"}
+    Resp body  : [{"Default_ID":2,"Label_ID":"NIELITMainNews","Label_name":"NIELITMainNews","Label_Display_name":"NIELITMainNews","Language":"English","MultiLingualText":"Latest News....","centerCode":"HQ"},{"Default_ID":7,"Label_ID":"MarqueeList","Label_name":"MarqueeList","Label_Display_name":"MarqueeList","Langua...
+## Section: adminDashboard
+- POST http://172.16.100.114:5000/saveComponentLabels   -> 200
+    Trigger    : page=http://172.16.100.114/adminDashboard
+    Req  body  : {"Default_ID":7,"Label_ID":"MarqueeList","Label_name":"MarqueeList","Label_Display_name":"MarqueeList","Language":"English","MultiLingualText":"Marquee List","centerCode":"HQ","parentId":"HQ"}
+    Resp body  : {"message":"Label updated successfully","result":{"fieldCount":0,"affectedRows":1,"insertId":0,"info":"Rows matched: 1 Changed: 0 Warnings: 0","serverStatus":34,"warningStatus":0,"changedRows":0}}
+## Section: adminDashboard
+- POST http://172.16.100.114:5000/labels   -> 200
+    Trigger    : page=http://172.16.100.114/adminDashboard
+    Req  body  : {"language":"English","center_code":"HQ","session_id":"db52433fb0200d9c66b379a9cac686b2f880017f5580a4dbdac9fa7451ae2434","role":"88945","Login_Name":"Pranav","User_ID":"Pranav"}
+    Resp body  : [{"Label_ID":622,"Label_name":"From","Label_Display_name":"Form","Language":"","MultiLingualText":""},{"Label_ID":652,"Label_name":"List_of_Institute","Label_Display_name":"abcd","Language":"","MultiLingualText":""},{"Label_ID":736,"Label_name":"To_","Label_Display_name":"To","Language":"","MultiLin...
+## Section: adminDashboard
+- POST http://172.16.100.114:5000/clear-redis-cache   -> 401
+    Trigger    : page=http://172.16.100.114/adminDashboard
+    Req  body  : -
+    Resp body  : {"message":"Unauthorized Access – Access Denied"}
+## Section: adminDashboard
+- POST http://172.16.100.114:5000/get-all-state/1   -> 200
+    Trigger    : page=http://172.16.100.114/adminDashboard
+    Req  body  : {}
+    Resp body  : {"success":true,"data":[{"id":1,"country_id":1,"name":"Andhra Pradesh"},{"id":2,"country_id":1,"name":"Arunachal Pradesh"},{"id":3,"country_id":1,"name":"Assam"},{"id":4,"country_id":1,"name":"Bihar"},{"id":5,"country_id":1,"name":"Chhattisgarh"},{"id":6,"country_id":1,"name":"Goa"},{"id":7,"country...
+## Section: adminDashboard
+- POST http://172.16.100.114:5000/getAllCentersName   -> 200
+    Trigger    : page=http://172.16.100.114/adminDashboard
+    Req  body  : {}
+    Resp body  : {"success":true,"message":"Center names fetched successfully","data":[{"mas_nielit_center_id":1,"center_name":"NIELIT Delhi Center","center_code":"DEL"},{"mas_nielit_center_id":2,"center_name":"NIELIT HQ Dwarka","center_code":"HQ"},{"mas_nielit_center_id":28,"center_name":"calicut","center_code":"CL...
+## Section: adminDashboard
+- GET http://172.16.100.114/adminDashboard   -> 200
+    Trigger    : page=http://172.16.100.114/adminDashboard
+    Req  body  : -
+    Resp body  : <!DOCTYPE html> <html lang="en"> <head> <script type="module">import { injectIntoGlobalHook } from "/@react-refresh"; injectIntoGlobalHook(window); window.$RefreshReg$ = () => {}; window.$RefreshSig$ = () => (type) => type;</script> <script type="module" src="/@vite/client"></script> <meta charset="...
+## Section: adminDashboard
+- POST http://172.16.100.114:5000/get-districts/1/Delhi   -> 200
+    Trigger    : page=http://172.16.100.114/adminDashboard
+    Req  body  : {}
+    Resp body  : {"success":true,"data":[{"dist_id":11,"name":"New Delhi"},{"dist_id":12,"name":"Old Delhi"},{"dist_id":13,"name":"Karakuri"},{"dist_id":14,"name":"Connaught Place"},{"dist_id":15,"name":"Rajouri Garden"},{"dist_id":16,"name":"Lajpat Nagar"},{"dist_id":17,"name":"Saket"},{"dist_id":709,"name":"Centra...
+## Section: adminDashboard
+- PUT http://172.16.100.114:5000/update-center   -> 200
+    Trigger    : page=http://172.16.100.114/adminDashboard
+    Req  body  : {"center_name":"NIELIT HQ Dwarka","center_code":"HQ","address":"Dwarka Sec 8, Delhi","center_state":"Delhi","center_city":"New Delhi","center_district":"New Delhi","center_email":"nielithq@nielit.gov.in","center_mobile":"8744833964","parent_center":"null","Remarks":"null","status":"A","token":"db524...
+    Resp body  : {"success":true,"message":"Center updated successfully"}
+## Section: adminDashboard
+- POST http://172.16.100.114:5000/updateHeader   -> 200
+    Trigger    : page=http://172.16.100.114/adminDashboard
+    Req  body  : {"header_text":"National Institute of Electronics and Information Technology","hindi_text":"राष्ट्रीय इलेक्ट्रॉनिक्स एवं सूचना प्रौद्योगिकी संस्थान ~परीक्षा","center_id":2,"sessionId":"db52433fb0200d9c66b379a9cac686b2f880017f5580a4dbdac9fa7451ae2434","CreatedBy":"Pranav","header_id":1}
+    Resp body  : {"success":true,"message":"Header and multilingual text updated or inserted successfully."}
+## Section: adminDashboard
+- POST http://172.16.100.114:5000/getAccessRights   -> 200
+    Trigger    : page=http://172.16.100.114/adminDashboard
+    Req  body  : {"sessionId":"db52433fb0200d9c66b379a9cac686b2f880017f5580a4dbdac9fa7451ae2434","center_code":"HQ","role":"88945","Login_Name":"Pranav","User_ID":"Pranav","session_id":"db52433fb0200d9c66b379a9cac686b2f880017f5580a4dbdac9fa7451ae2434"}
+    Resp body  : {"success":true,"message":"Access rights fetched successfully","data":[{"id":1,"role_id":88945,"permission_for":"blog_management","view":1,"can_create":1,"can_update":1,"can_delete":1,"can_share":1,"can_send":1,"can_add_btn":0},{"id":2,"role_id":88945,"permission_for":"header_management","view":1,"c...
+## Section: adminDashboard
+- POST http://172.16.100.114:5000/rightsName   -> 200
+    Trigger    : page=http://172.16.100.114/adminDashboard
+    Req  body  : {"center_code":"HQ","session_id":"db52433fb0200d9c66b379a9cac686b2f880017f5580a4dbdac9fa7451ae2434","role":"88945","Login_Name":"Pranav","User_ID":"Pranav"}
+    Resp body  : {"success":true,"data":[{"permission_for":"blog_management"},{"permission_for":"header_management"},{"permission_for":"approval_management"},{"permission_for":"user_management"},{"permission_for":"center_management"},{"permission_for":"label_management"},{"permission_for":"CenterName"},{"permission_...
+## Section: adminDashboard
+- POST http://172.16.100.114:5000/fetchRoleNames   -> 200
+    Trigger    : page=http://172.16.100.114/adminDashboard
+    Req  body  : {"center_code":"HQ","session_id":"db52433fb0200d9c66b379a9cac686b2f880017f5580a4dbdac9fa7451ae2434","role":"88945","Login_Name":"Pranav","User_ID":"Pranav"}
+    Resp body  : {"success":true,"data":[{"roleId":"88946","name":"admin"},{"roleId":"88947","name":"content creator"},{"roleId":"88945","name":"super admin"}]}
+# --- session ended 2026-04-22T09:04:51.342Z (unique calls: 44) ---

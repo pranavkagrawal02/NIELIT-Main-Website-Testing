@@ -1,0 +1,5 @@
+[2026-04-22T10:14:42.684Z] POST /getEmployees - IDOR (access other user) | fail | [2mexpect([22m[31mreceived[39m[2m).[22mtoContain[2m([22m[32mexpected[39m[2m) // indexOf[22m
+
+Expected value: [32m400[39m
+Received array: [31m[401, 403, 404, 422, 500][39m
+[2026-04-22T10:14:42.747Z] POST /getDepartments - injection | pass | 

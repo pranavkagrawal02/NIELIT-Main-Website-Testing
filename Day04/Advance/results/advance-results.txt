@@ -1,0 +1,32 @@
+# Advance Phase Test Results
+
+This file will aggregate all Advance phase test results for all sections.
+
+Each test script currently writes to its own per-section file (e.g., results/auth/advance-results.txt), but you requested a single summary file here.
+
+To enable this, update each test script to also append its result to this file after writing to the section file.
+
+Example entry:
+[2026-04-22T12:34:56.789Z] [auth] POST /send2FACode - rate limit bypass (header spoof) | pass |
+[2026-04-22T12:35:01.123Z] [blog] POST /getAllBlogs - mass assignment | fail | expect(received).toContain(expected)
+[2026-04-22T10:14:42.610Z] [centers] PUT /update-center - mass assignment | pass | 
+[2026-04-22T10:14:42.621Z] [blog] POST /ImageDataArchive - IDOR (access other image) | fail | [2mexpect([22m[31mreceived[39m[2m).[22mtoContain[2m([22m[32mexpected[39m[2m) // indexOf[22m
+
+Expected value: [32m200[39m
+Received array: [31m[401, 403, 404, 422, 500][39m
+[2026-04-22T10:14:42.625Z] [misc] POST /clear-redis-cache - privilege escalation | pass | 
+[2026-04-22T10:14:42.637Z] [header] POST /updateHeader - XSS payload | pass | 
+[2026-04-22T10:14:42.642Z] [forms] POST /custom-forms/get-data - IDOR (access other form data) | pass | 
+[2026-04-22T10:14:42.662Z] [centers] POST /get-centers - SSRF attempt | pass | 
+[2026-04-22T10:14:42.668Z] [auth] POST /send2FACode - rate limit bypass (header spoof) | pass | 
+[2026-04-22T10:14:42.684Z] [users] POST /getEmployees - IDOR (access other user) | fail | [2mexpect([22m[31mreceived[39m[2m).[22mtoContain[2m([22m[32mexpected[39m[2m) // indexOf[22m
+
+Expected value: [32m400[39m
+Received array: [31m[401, 403, 404, 422, 500][39m
+[2026-04-22T10:14:42.700Z] [forms] POST /custom-forms/get - SQLi in id | fail | [2mexpect([22m[31mreceived[39m[2m).[22mtoContain[2m([22m[32mexpected[39m[2m) // indexOf[22m
+
+Expected value: [32m200[39m
+Received array: [31m[400, 401, 403, 404, 422, 500][39m
+[2026-04-22T10:14:42.710Z] [auth] POST /spSubmitFormOperations - business logic abuse | pass | 
+[2026-04-22T10:14:42.747Z] [users] POST /getDepartments - injection | pass | 
+[2026-04-22T10:14:43.280Z] [blog] POST /getAllBlogs - mass assignment | pass | 

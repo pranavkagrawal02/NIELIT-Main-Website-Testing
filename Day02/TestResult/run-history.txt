@@ -1,0 +1,35 @@
+======================================================================
+Session start: 2026-04-16T05:10:12.379Z
+Requested runs: 3
+Suites: auth, request, csrf, xss, config
+
+Run 1/3
+Timestamp: 2026-04-16T05:10:12.597Z
+Run time: 217 ms
+Suite summary:
+- Auth & Session Review: PASS (28 ms)
+- Request & Response Review: PASS (0 ms)
+- CSRF Review: PASS (4 ms)
+- XSS Surface Review: REVIEW (4 ms)
+- Security Config Review: REVIEW (0 ms)
+
+Run 2/3
+Timestamp: 2026-04-16T05:10:12.832Z
+Run time: 235 ms
+Suite summary:
+- Auth & Session Review: PASS (33 ms)
+- Request & Response Review: PASS (0 ms)
+- CSRF Review: PASS (9 ms)
+- XSS Surface Review: REVIEW (6 ms)
+- Security Config Review: REVIEW (0 ms)
+
+Run 3/3
+Timestamp: 2026-04-16T05:10:13.062Z
+Run time: 230 ms
+Suite summary:
+- Auth & Session Review: PASS (25 ms)
+- Request & Response Review: PASS (0 ms)
+- CSRF Review: PASS (3 ms)
+- XSS Surface Review: REVIEW (1 ms)
+- Security Config Review: REVIEW (0 ms)
+

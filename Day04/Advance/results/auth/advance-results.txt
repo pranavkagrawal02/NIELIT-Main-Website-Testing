@@ -1,0 +1,2 @@
+[2026-04-22T10:14:42.667Z] POST /send2FACode - rate limit bypass (header spoof) | pass | 
+[2026-04-22T10:14:42.710Z] POST /spSubmitFormOperations - business logic abuse | pass | 

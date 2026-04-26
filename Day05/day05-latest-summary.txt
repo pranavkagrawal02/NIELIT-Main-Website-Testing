@@ -1,0 +1,14 @@
+Day05 Latest Summary - 2026-04-26T22:03:46.592529
+Base UI: http://45.118.49.243
+Base API: http://45.118.49.243/api
+Active custom form id: 12
+
+Result files:
+- API Security Testing: C:\PranavPersonalProjects\NIELIT_Admin Dashboard_HQ_Testing_Automation\Day05\API Security Testing\results.txt (12313 bytes)
+- Unauthorized Data Access: C:\PranavPersonalProjects\NIELIT_Admin Dashboard_HQ_Testing_Automation\Day05\Unauthorized Data Access\results.txt (4691 bytes)
+- CSRF: C:\PranavPersonalProjects\NIELIT_Admin Dashboard_HQ_Testing_Automation\Day05\CSRF\results.txt (2335 bytes)
+- XSS: C:\PranavPersonalProjects\NIELIT_Admin Dashboard_HQ_Testing_Automation\Day05\XSS\results.txt (5129 bytes)
+- File Upload Testing: C:\PranavPersonalProjects\NIELIT_Admin Dashboard_HQ_Testing_Automation\Day05\File Upload Testing\results.txt (3388 bytes)
+- Script Upload Testing: C:\PranavPersonalProjects\NIELIT_Admin Dashboard_HQ_Testing_Automation\Day05\Script Upload Testing\results.txt (1793 bytes)
+- Photo Upload Testing: C:\PranavPersonalProjects\NIELIT_Admin Dashboard_HQ_Testing_Automation\Day05\Photo Upload Testing\results.txt (1430 bytes)
+- Other Security Tests: C:\PranavPersonalProjects\NIELIT_Admin Dashboard_HQ_Testing_Automation\Day05\Other Security Tests\results.txt (1302 bytes)

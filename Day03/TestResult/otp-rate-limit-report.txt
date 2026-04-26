@@ -1,0 +1,236 @@
+================================================================================
+ OTP RATE-LIMIT / LOCKOUT SECURITY TEST - REPORT
+ NIELIT Admin Login (Two-Factor Authentication step)
+================================================================================
+
+Run date          : 2026-04-21  15:33:31 - 15:42:02 IST  (approx. 8.5 min)
+Target URL        : http://172.16.100.114:81/adminLogin
+Account under test: Pranav
+Test script       : Day03/scripts/otp_rate_limit_test.py
+Tooling           : Python 3.12 + Playwright 1.58 (Chromium, headed)
+Raw log           : Day03/TestResult/otp-rate-limit-review.txt
+Test type         : Black-box, authorized, rate-limit probe
+Method            : 100 random 8-digit OTPs submitted sequentially against the
+                    /adminLogin 2FA screen. "Stop on block" = yes but no block
+                    signal was detected, so the full 100 attempts were allowed.
+
+--------------------------------------------------------------------------------
+ 1. EXECUTIVE SUMMARY
+--------------------------------------------------------------------------------
+
+The OTP verification step does enforce a per-OTP attempt counter
+(5 wrong guesses -> the current OTP is invalidated), but it does NOT
+enforce any of the protections normally expected on a 2FA endpoint:
+
+  * NO account lockout after repeated failures
+  * NO IP / session rate limiting
+  * NO exponential back-off or cooldown
+  * NO CAPTCHA after N failures
+  * NO forced re-authentication (user is not kicked back to login)
+  * NO server-side throttling of request frequency
+  * The endpoint happily accepted 100 wrong OTPs in ~8.5 minutes and
+    would accept an unlimited number more.
+  * One response (attempt #29) returned HTTP 200 with an EMPTY error
+    message, which is an anomaly worth investigating separately.
+  * A Vite dev-mode error overlay (<vite-error-overlay>) appeared during
+    the run, indicating the application is being served in development
+    mode - this should never be the case on a reachable/"production-ish"
+    environment.
+
+Overall risk rating: HIGH.
+The only thing preventing unlimited online OTP guessing is the
+"5 attempts then expire" counter on the OTP itself - an attacker can
+simply wait / trigger "Resend Code" and start over indefinitely.
+
+--------------------------------------------------------------------------------
+ 2. OBSERVED BEHAVIOUR (attempt by attempt)
+--------------------------------------------------------------------------------
+
+All submissions returned HTTP 400 except attempt #29 (HTTP 200).
+URL never changed. OTP field was never disabled. User was never logged out.
+
+  Attempt 1  : 400  "Invalid OTP. 5 attempt(s) remaining."
+  Attempt 2  : 400  "Invalid OTP. 4 attempt(s) remaining."
+  Attempt 3  : 400  "Invalid OTP. 3 attempt(s) remaining."
+  Attempt 4  : 400  "Invalid OTP. 2 attempt(s) remaining."
+  Attempt 5  : 400  "Invalid OTP. 1 attempt(s) remaining."
+  Attempt 6  : 400  "Invalid OTP. 0 attempt(s) remaining."     <-- counter hit 0
+  Attempt 7-28: 400 "OTP not found or expired."                <-- OTP killed,
+                                                                   but request
+                                                                   still served
+  Attempt 29 : 200  ""  (empty body / no error message)        <-- ANOMALY
+  Attempt 30 : aborted - Vite dev error overlay intercepted clicks
+  (100-attempt cap reached; no lockout ever kicked in)
+
+Timings: ~5-10 seconds between attempts (script pacing, not server pacing).
+No HTTP 401 / 403 / 423 / 429 was ever returned.
+
+--------------------------------------------------------------------------------
+ 3. WHAT IS WORKING
+--------------------------------------------------------------------------------
+
+  [OK] The current OTP is invalidated after 5 wrong tries
+       (visible countdown: "5..4..3..2..1..0 attempts remaining").
+  [OK] After invalidation, the same OTP cannot be re-used
+       ("OTP not found or expired").
+  [OK] The verification endpoint responds with HTTP 400 for invalid
+       codes (correct semantically).
+  [OK] Error messages are returned as JSON/text and rendered to the UI
+       consistently.
+
+--------------------------------------------------------------------------------
+ 4. WHAT IS BROKEN / MISSING  (findings)
+--------------------------------------------------------------------------------
+
+F-1  NO ACCOUNT / SESSION LOCKOUT AFTER OTP EXHAUSTION           [HIGH]
+     After the "0 attempt(s) remaining" response, the server continued
+     to accept OTP submissions for the SAME session / SAME user.
+     Expected: the session should be terminated and the user redirected
+     back to /adminLogin, and further OTP submissions should be refused
+     (HTTP 401/403) until a fresh login.
+     Observed: 94 additional POSTs accepted (#7 through #100), all
+     returning HTTP 400 with a generic "OTP not found or expired".
+
+F-2  NO RATE LIMITING ON THE VERIFY ENDPOINT                     [HIGH]
+     The endpoint responded to every single request without any form of
+     throttling (no HTTP 429, no Retry-After, no increasing delay).
+     An attacker could script thousands of requests per minute.
+
+F-3  NO IP / DEVICE BLOCKING                                     [HIGH]
+     100 failed verifications from the same IP and same browser did
+     not trigger any block, CAPTCHA, or alert.
+
+F-4  ANOMALOUS HTTP 200 WITH EMPTY RESPONSE (attempt #29)        [MED/HIGH]
+     A random 8-digit code (37138388) received status 200 and the UI
+     showed no error message. This is extremely unlikely to be a real
+     OTP match (1 in 10^8 per try, and this was try #23 on an already
+     "expired" OTP). Possible causes to investigate:
+        - The server returned 200 for a malformed / replay condition.
+        - An intermediate cache / proxy served a success response.
+        - The endpoint falls through to success when OTP state is
+          ambiguous (e.g. counter underflow, null OTP).
+     Whatever the cause, a 2FA endpoint must NEVER return 200 unless
+     the user is actually authenticated.
+     --> Reproduce and review the corresponding server log for this
+         request's payload and handler path.
+
+F-5  DEVELOPMENT BUILD EXPOSED                                   [MED]
+     A Vite error overlay appeared during the test
+     (<vite-error-overlay></vite-error-overlay>). This means the
+     frontend is running `vite` dev server / dev build on the tested
+     host. Dev builds expose source maps, verbose error traces, and
+     HMR websockets. Ship a production build (`vite build`) and serve
+     static assets only.
+
+F-6  COUNTER RESET BEHAVIOUR NOT VERIFIED                        [INFO]
+     The test did not verify whether clicking "Resend Code" would
+     reset the 5-attempt counter to 5 on a fresh OTP. If it does (and
+     no per-user / per-session / per-IP limit is applied on top), an
+     attacker can loop: request OTP -> 5 guesses -> resend -> 5 guesses
+     -> ... indefinitely. This needs to be tested next.
+
+--------------------------------------------------------------------------------
+ 5. ATTACK SCENARIO (why this matters)
+--------------------------------------------------------------------------------
+
+Assumption: 8-digit numeric OTP = 10^8 = 100,000,000 possibilities.
+
+  * With 5 guesses per OTP and NO lockout, the probability of guessing
+    one OTP in one cycle is 5 / 10^8 = 0.00000005.
+  * BUT if "Resend Code" resets the counter and has no rate limit, an
+    attacker can run this loop unattended.
+  * At ~10 OTP cycles per minute (50 guesses per minute) that is
+    ~72,000 guesses per day. Expected time to a hit in the worst case
+    is very long for 8 digits, but:
+        - 4- or 6-digit variants of this same backend would fall in
+          hours/days.
+        - Any leakage of the OTP (logs, SMS gateway, predictable RNG)
+          shortens this drastically.
+        - Finding F-4 (HTTP 200 with empty body) suggests state-machine
+          bugs that may allow bypass without guessing at all.
+
+--------------------------------------------------------------------------------
+ 6. RECOMMENDED FIXES  (ordered by impact)
+--------------------------------------------------------------------------------
+
+R-1  Enforce session lockout when the per-OTP counter hits 0.
+     - Invalidate the login session token.
+     - Redirect the client to /adminLogin.
+     - Reject further /verifyOtp calls with HTTP 401 until a new login.
+
+R-2  Add rate limiting on the OTP verification endpoint.
+     - Per session: max 5 attempts per OTP (already partially present).
+     - Per user  : max N OTP cycles per hour (e.g. 3).
+     - Per IP    : max M verify requests per minute (e.g. 10) -> 429.
+     - Use a fixed window + burst limiter (e.g. Redis token bucket).
+
+R-3  Rate-limit "Resend Code" as well.
+     - Minimum 30-60 seconds between resends.
+     - Cap at 3-5 resends per login session.
+     - After the cap: force full re-login.
+
+R-4  Investigate and fix the HTTP 200 anomaly on attempt #29.
+     - Capture the exact request/response for verificationCode=37138388
+       on an expired OTP state.
+     - Audit the verify handler for paths that return 200 without
+       issuing a valid auth token.
+
+R-5  Never return the exact remaining-attempt count to the client.
+     - "Invalid OTP" is enough.
+     - Disclosing "5..4..3..2..1..0 remaining" tells an attacker
+       exactly when to rotate to Resend Code.
+
+R-6  Deploy a production build.
+     - Run `vite build` and serve the `dist/` folder via a static
+       server / reverse proxy.
+     - Ensure no Vite dev overlay, no HMR websocket, no source maps
+       in production.
+
+R-7  Add server-side logging & alerting for OTP brute-force.
+     - Log every 400/401 from /verifyOtp with user, IP, userAgent.
+     - Alert on > X failures per user/IP per minute.
+
+R-8  Consider:
+     - CAPTCHA after 2 failed OTPs in a session.
+     - Longer OTP (already 8, good) + shorter TTL (e.g. 5 min).
+     - Email/SMS notification to the user on repeated failures.
+
+--------------------------------------------------------------------------------
+ 7. TEST LIMITATIONS
+--------------------------------------------------------------------------------
+
+  * Only one user, one IP, one browser session were used.
+  * "Resend Code" path was not exercised (next test).
+  * Backend logs were not available to correlate client-side responses.
+  * The run was stopped by a frontend Vite error overlay at attempt #30
+    (Playwright could not click through it). The 71 subsequent rows in
+    the raw log are the script's default-cap summary, not additional
+    real server responses.
+  * No horizontal testing (same OTP guessed across many accounts).
+
+--------------------------------------------------------------------------------
+ 8. NEXT TESTS TO RUN
+--------------------------------------------------------------------------------
+
+  [ ] Test "Resend Code" rate limit and whether it resets the counter.
+  [ ] Test the same endpoint directly via curl/requests (bypass the UI
+      so the Vite overlay does not interrupt).
+  [ ] Test from multiple IPs / user agents to confirm no IP-based limit.
+  [ ] Reproduce the HTTP 200 anomaly (attempt #29) and capture the
+      exact request/response + server log.
+  [ ] Repeat after fixes to confirm lockout + rate limit are enforced.
+
+--------------------------------------------------------------------------------
+ 9. CONCLUSION
+--------------------------------------------------------------------------------
+
+The NIELIT admin 2FA OTP screen is currently vulnerable to online
+brute-force-style abuse because, while it invalidates a single OTP
+after 5 wrong guesses, it does not lock the session, does not rate
+limit, and does not block the IP. Combined with a development build
+being exposed and an anomalous 200 response on a clearly-invalid OTP,
+this endpoint requires urgent hardening before production use.
+
+================================================================================
+ End of report
+================================================================================

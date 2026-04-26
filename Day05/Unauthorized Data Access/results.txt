@@ -1,0 +1,137 @@
+---
+[2026-04-26T21:26:14.941228] Unauthenticated endpoint reachability
+POST /getEmployees => 500
+Payload: {"Center": "HQ", "sessionId": "invalid"}
+Body: {"success":false,"error":"Internal Server Error"}
+POST /getDepartments => 500
+Payload: {}
+Body: {"success":false,"error":"Internal Server Error"}
+POST /getSections => 500
+Payload: {}
+Body: {"success":false,"error":"Internal Server Error"}
+POST /fetchRejectedContent => 500
+Payload: {}
+Body: {"success":false,"error":"Internal Server Error"}
+POST /custom-forms/get-all => 500
+Payload: {"centerCode": "HQ"}
+Body: {"success":false,"error":"Internal Server Error"}
+---
+[2026-04-26T21:30:47.603350] Unauthenticated endpoint reachability
+POST /getEmployees => 400
+Headers: {}
+Payload: {"Center": "HQ", "sessionId": "invalid"}
+Body: {"message":"Missing session parameters"}
+POST /getDepartments => 400
+Headers: {}
+Payload: {}
+Body: {"message":"Missing session parameters"}
+POST /getSections => 400
+Headers: {}
+Payload: {}
+Body: {"message":"Missing session parameters"}
+POST /fetchRejectedContent => 400
+Headers: {}
+Payload: {}
+Body: {"message":"Missing session parameters"}
+POST /custom-forms/get-all => 401
+Headers: {}
+Payload: {"centerCode": "HQ"}
+Body: {"message":"No token provided"}
+POST /custom-forms/get-all => 401
+Headers: {"Authorization": "Bearer invalid-token"}
+Payload: {"centerCode": "HQ"}
+Body: {"message":"Unauthorized Access – Access Denied"}
+POST /custom-forms/get-data => 401
+Headers: {"Authorization": "Bearer invalid-token"}
+Payload: {"form_id": 16, "page": 1, "limit": 1}
+Body: {"message":"Unauthorized Access – Access Denied"}
+---
+[2026-04-26T21:36:39.244378] Unauthenticated endpoint reachability
+POST /getEmployees => 400
+Headers: {}
+Payload: {"Center": "HQ", "sessionId": "invalid"}
+Body: {"message":"Missing session parameters"}
+POST /getDepartments => 400
+Headers: {}
+Payload: {}
+Body: {"message":"Missing session parameters"}
+POST /getSections => 400
+Headers: {}
+Payload: {}
+Body: {"message":"Missing session parameters"}
+POST /fetchRejectedContent => 400
+Headers: {}
+Payload: {}
+Body: {"message":"Missing session parameters"}
+POST /custom-forms/get-all => 401
+Headers: {}
+Payload: {"centerCode": "HQ"}
+Body: {"message":"No token provided"}
+POST /custom-forms/get-all => 401
+Headers: {"Authorization": "Bearer invalid-token"}
+Payload: {"centerCode": "HQ"}
+Body: {"message":"Unauthorized Access – Access Denied"}
+POST /custom-forms/get-data => 401
+Headers: {"Authorization": "Bearer invalid-token"}
+Payload: {"form_id": 12, "page": 1, "limit": 1}
+Body: {"message":"Unauthorized Access – Access Denied"}
+---
+[2026-04-26T22:02:33.986771] Unauthenticated endpoint reachability
+POST /getEmployees => 400
+Headers: {}
+Payload: {"Center": "HQ", "sessionId": "invalid"}
+Body: {"message":"Missing session parameters"}
+POST /getDepartments => 400
+Headers: {}
+Payload: {}
+Body: {"message":"Missing session parameters"}
+POST /getSections => 400
+Headers: {}
+Payload: {}
+Body: {"message":"Missing session parameters"}
+POST /fetchRejectedContent => 400
+Headers: {}
+Payload: {}
+Body: {"message":"Missing session parameters"}
+POST /custom-forms/get-all => 401
+Headers: {}
+Payload: {"centerCode": "HQ"}
+Body: {"message":"No token provided"}
+POST /custom-forms/get-all => 401
+Headers: {"Authorization": "Bearer invalid-token"}
+Payload: {"centerCode": "HQ"}
+Body: {"message":"Unauthorized Access – Access Denied"}
+POST /custom-forms/get-data => 401
+Headers: {"Authorization": "Bearer invalid-token"}
+Payload: {"form_id": 12, "page": 1, "limit": 1}
+Body: {"message":"Unauthorized Access – Access Denied"}
+---
+[2026-04-26T22:03:45.522585] Unauthenticated endpoint reachability
+POST /getEmployees => 400
+Headers: {}
+Payload: {"Center": "HQ", "sessionId": "invalid"}
+Body: {"message":"Missing session parameters"}
+POST /getDepartments => 400
+Headers: {}
+Payload: {}
+Body: {"message":"Missing session parameters"}
+POST /getSections => 400
+Headers: {}
+Payload: {}
+Body: {"message":"Missing session parameters"}
+POST /fetchRejectedContent => 400
+Headers: {}
+Payload: {}
+Body: {"message":"Missing session parameters"}
+POST /custom-forms/get-all => 401
+Headers: {}
+Payload: {"centerCode": "HQ"}
+Body: {"message":"No token provided"}
+POST /custom-forms/get-all => 401
+Headers: {"Authorization": "Bearer invalid-token"}
+Payload: {"centerCode": "HQ"}
+Body: {"message":"Unauthorized Access – Access Denied"}
+POST /custom-forms/get-data => 401
+Headers: {"Authorization": "Bearer invalid-token"}
+Payload: {"form_id": 12, "page": 1, "limit": 1}
+Body: {"message":"Unauthorized Access – Access Denied"}

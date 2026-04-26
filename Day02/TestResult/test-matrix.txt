@@ -1,0 +1,36 @@
+Day02 Test Matrix
+
+1. Login and OTP
+2. Request and Response Review
+3. CSRF
+4. XSS
+5. Stored XSS
+6. Reflected XSS
+7. DOM-based XSS
+8. SQL Injection
+9. Command Injection
+10. Local File Inclusion
+11. Remote File Inclusion
+12. Directory Traversal
+13. Broken Authentication
+14. Broken Access Control
+15. IDOR
+16. Session Hijacking
+17. Sensitive Data Exposure
+18. Security Misconfiguration
+19. CORS Misconfiguration
+20. Clickjacking
+21. Open Redirect
+22. Business Logic Flaws
+23. SSRF
+24. XXE
+25. Insecure Deserialization
+26. Prototype Pollution
+
+Status: Pending review and evidence logging.
+======================================================================
+Last execution: 2026-04-16T05:10:13.210Z
+Requested runs: 3
+Suites executed: auth, request, csrf, xss, config
+Overall time: 831 ms
+

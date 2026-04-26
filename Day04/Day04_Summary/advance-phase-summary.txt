@@ -1,0 +1,22 @@
+# Advance Phase API Security Test Summary (OWASP Top 10)
+
+- [auth] POST /send2FACode - rate limit bypass (header spoof): **PASS**
+- [blog] POST /getAllBlogs - mass assignment: **FAIL** (expect(received).toContain(expected))
+- [centers] PUT /update-center - mass assignment: **PASS**
+- [blog] POST /ImageDataArchive - IDOR (access other image): **FAIL** (expected 200, got [401, 403, 404, 422, 500])
+- [misc] POST /clear-redis-cache - privilege escalation: **PASS**
+- [header] POST /updateHeader - XSS payload: **PASS**
+- [forms] POST /custom-forms/get-data - IDOR (access other form data): **PASS**
+- [centers] POST /get-centers - SSRF attempt: **PASS**
+- [auth] POST /send2FACode - rate limit bypass (header spoof): **PASS**
+- [users] POST /getEmployees - IDOR (access other user): **FAIL** (expected 400, got [401, 403, 404, 422, 500])
+- [forms] POST /custom-forms/get - SQLi in id: **FAIL** (expected 200, got [400, 401, 403, 404, 422, 500])
+- [auth] POST /spSubmitFormOperations - business logic abuse: **PASS**
+- [users] POST /getDepartments - injection: **PASS**
+- [blog] POST /getAllBlogs - mass assignment: **PASS**
+
+**Legend:**
+- **PASS**: Test passed, expected security control in place.
+- **FAIL**: Test failed, possible vulnerability or unexpected response.
+
+Review failed cases for further investigation and remediation.

@@ -1,0 +1,90 @@
+# adminDashboard - API Inventory (categorized)
+# Source: Day04/APIs/adminDashboard-apis.txt (session 2026-04-22)
+# Base: http://172.16.100.114:5000  (API),  http://172.16.100.114  (UI)
+#
+# Legend: [A]=requires auth session, [P]=public/pre-auth, [?]=observed but unclear
+# Status column = status seen during discovery.
+#
+# ============================================================
+#  auth  -  Login, captcha, 2FA, session bootstrap
+# ============================================================
+[P] POST  /captcha                      200   Issue captcha question + id
+[P] POST  /api/validateCaptcha          200   Validate captcha answer
+[P] POST  /getEmailByUsername_id        200   Resolve email for username (pre-auth!)
+[P] POST  /send2FACode                  200   Send OTP to email (pre-auth, takes password!)
+[P] POST  /verify2FACode                200   Verify OTP
+[P] POST  /spSubmitFormOperations       200   Final login / generic form submit
+[A] POST  /checkTempPwd                 200   Post-login temp password check
+#
+# ============================================================
+#  common  -  Shared lookups / meta data
+# ============================================================
+[A] POST  /AllCategories                200   Blog/content category list
+[A] POST  /getAllFormName               200   All form name metadata
+[A] POST  /getHeaderLinks?centerCode=HQ 200   Site header/menu links
+[A] POST  /labels                       200   Label dictionary
+[A] POST  /getComponentLabels           200   Multilingual component labels
+[A] POST  /saveComponentLabels          200   Update a component label
+[A] POST  /get-all-state/1              200   States for country id
+[A] POST  /get-districts/1/Delhi        200   Districts for state
+[A] POST  /getAllCentersName            200   All NIELIT centers (dropdown)
+[A] POST  /getCenterInfo                200   Current center details
+[A] POST  /getAccessRights              200   Role permissions matrix
+[A] POST  /rightsName                   200   Permission name list
+[A] POST  /fetchRoleNames               200   Role id -> name map
+#
+# ============================================================
+#  blog  -  Blog management
+# ============================================================
+[A] POST  /getAllBlogs                  200   Paginated blog list
+[A] POST  /blog-archive                 200   Archived blog items
+[A] POST  /ImageDataArchive             200   Base64 images for archived blogs (by id)
+[A] POST  /getPendingContent            200   Blogs waiting approval
+[A] POST  /fetchRejectedContent         401   Rejected content (auth issue observed)
+#
+# ============================================================
+#  forms  -  Form Builder / custom forms
+# ============================================================
+[A] GET   /getAllForms                  200   All forms
+[A] GET   /getAllComponentTypes         200   Component palette types
+[A] GET   /form/:formId                 200   Single form by id (e.g. /form/22)
+[A] GET   /groups                       200   Component groups list
+[A] GET   /group-components/:groupId    200   Components inside a group
+[A] POST  /custom-forms/get-all         200   Custom forms list
+[A] POST  /custom-forms/get             200   Custom form by id
+[A] POST  /custom-forms/get-data        200   Submitted data for form (paginated)
+#
+# ============================================================
+#  users  -  Users / departments / sections
+# ============================================================
+[A] POST  /getEmployees                 401   Employee list (auth-cookie issue seen)
+[A] POST  /getDepartments               401   Department list
+[A] POST  /getSections                  401   Section list
+#
+# ============================================================
+#  centers  -  Center management
+# ============================================================
+[A] POST  /get-centers                  401   (auth-cookie issue seen)
+[A] POST  /getAllCenter?center_code=HQ  401   (auth-cookie issue seen)
+[A] PUT   /update-center                200   Update center details
+#
+# ============================================================
+#  header  -  Site header / menu admin
+# ============================================================
+[A] POST  /updateHeader                 200   Update top header text (EN + HI)
+[A] POST  /getMenuInfo                  401   Menu tree (auth-cookie issue seen)
+#
+# ============================================================
+#  misc / ops
+# ============================================================
+[A] POST  /getEmployeeCategoryRights    500   Category-level rights (server error seen)
+[A] POST  /clear-redis-cache            401   Clear cache (auth-cookie issue seen)
+#
+# ----- Observations to test in later phases -----
+# 1. 401 "Missing secure cookie" on many POSTs while session works for others
+#    -> cookie/session inconsistency. Verify in Medium/Advance.
+# 2. /send2FACode accepts password pre-auth in body -> Advance: leakage / brute force.
+# 3. /getEmailByUsername_id returns email for ANY username -> Advance: user enum.
+# 4. /getEmployeeCategoryRights 500 -> Basic: error-handling / leakage in response.
+# 5. /spSubmitFormOperations is a generic do-anything endpoint -> Advance: mass-assign.
+# 6. /ImageDataArchive takes arbitrary id array -> Advance: IDOR on image ids.

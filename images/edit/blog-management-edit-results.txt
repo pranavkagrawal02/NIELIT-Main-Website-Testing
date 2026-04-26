@@ -1,0 +1,5 @@
+
+===== EDIT RUN START 2026-04-14T16:15:38.295Z =====
+LOGIN_URL=http://45.118.49.243/adminLogin
+DASHBOARD_URL=http://45.118.49.243/adminDashboard
+EDIT_EXPECT_KEYWORD=admin

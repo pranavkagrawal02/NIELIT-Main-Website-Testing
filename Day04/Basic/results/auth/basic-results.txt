@@ -1,0 +1,4 @@
+[2026-04-22T10:19:53.674Z] POST /captcha - no sensitive info in response | pass | 
+[2026-04-22T10:19:53.711Z] POST /api/validateCaptcha - method enforcement | pass | 
+[2026-04-22T10:19:53.744Z] POST /send2FACode - brute force not allowed | pass | 
+[2026-04-22T10:19:53.769Z] POST /spSubmitFormOperations - method enforcement | pass | 

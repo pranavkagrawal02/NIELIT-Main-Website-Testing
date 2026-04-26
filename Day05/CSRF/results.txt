@@ -1,0 +1,41 @@
+---
+[2026-04-26T21:26:14.996361] Unauthenticated state-changing precheck
+POST /getHeaderLinks?centerCode=HQ without authenticated session
+Status: 500
+Body: {"success":false,"error":"Internal Server Error"}
+---
+[2026-04-26T21:30:47.640883] Unauthenticated state-changing precheck
+POST /getHeaderLinks?centerCode=HQ without authenticated session
+Status: 400
+Body: {"message":"Missing session parameters"}
+POST /custom-forms/get-all with valid bearer token but cross-site Origin/Referer
+Status: 500
+Headers: {"Origin": "http://evil.example", "Referer": "http://evil.example/attack", "Authorization": "Bearer d6758f2157309bffdb484086c958e823387f49546f8170767410ae8516504107"}
+Body: {"success":false,"error":"Internal Server Error"}
+---
+[2026-04-26T21:36:39.337398] Unauthenticated state-changing precheck
+POST /getHeaderLinks?centerCode=HQ without authenticated session
+Status: 400
+Body: {"message":"Missing session parameters"}
+POST /custom-forms/get-all with valid bearer token but cross-site Origin/Referer
+Status: 500
+Headers: {"Origin": "http://evil.example", "Referer": "http://evil.example/attack", "Authorization": "Bearer b90b22da0a7d15cef192906166b1d905c353a9a77dbb09413271e81b8ce7d97e"}
+Body: {"success":false,"error":"Internal Server Error"}
+---
+[2026-04-26T22:02:34.071894] Unauthenticated state-changing precheck
+POST /getHeaderLinks?centerCode=HQ without authenticated session
+Status: 400
+Body: {"message":"Missing session parameters"}
+POST /custom-forms/get-all with valid bearer token but cross-site Origin/Referer
+Status: 500
+Headers: {"Origin": "http://evil.example", "Referer": "http://evil.example/attack", "Authorization": "Bearer 929ac6adba872f67fd22a1ea836c41076b319cc8be54aafba8a3d76ada985b1c"}
+Body: {"success":false,"error":"Internal Server Error"}
+---
+[2026-04-26T22:03:45.605758] Unauthenticated state-changing precheck
+POST /getHeaderLinks?centerCode=HQ without authenticated session
+Status: 400
+Body: {"message":"Missing session parameters"}
+POST /custom-forms/get-all with valid bearer token but cross-site Origin/Referer
+Status: 500
+Headers: {"Origin": "http://evil.example", "Referer": "http://evil.example/attack", "Authorization": "Bearer 3f5244d7ca4f5e29def0dfbf51d15a91e38d96a0791a13a250c83437de074ee6"}
+Body: {"success":false,"error":"Internal Server Error"}

@@ -1,0 +1,10 @@
+shell.php.jpg
+shell.php%00.jpg
+invoice.pdf.exe
+largefile_over_limit.jpg
+../../../../windows/system32/drivers/etc/hosts
+image_with_php_payload.jpg
+archive.zip
+test file (1).jpg
+semi;colon.png
+unicode_payload_rename.jpg

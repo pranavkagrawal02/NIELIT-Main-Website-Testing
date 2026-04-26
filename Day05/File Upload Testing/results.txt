@@ -1,0 +1,103 @@
+---
+[2026-04-26T21:26:14.998342] SKIPPED
+No payload files found yet. Add .txt or .payload files to enable this area.
+---
+[2026-04-26T21:30:47.889489] Payload inventory
+Loaded 13 payload entries.
+Payload sample: shell.php.jpg
+Payload sample: shell.php%00.jpg
+Payload sample: invoice.pdf.exe
+Payload sample: largefile_over_limit.jpg
+Payload sample: ../../../../windows/system32/drivers/etc/hosts
+Payload sample: image_with_php_payload.jpg
+Payload sample: archive.zip
+Payload sample: test file (1).jpg
+Payload sample: semi;colon.png
+Payload sample: unicode_payload_rename.jpg
+Payload sample: ---
+Payload sample: [2026-04-26T21:26:14.998342] SKIPPED
+Payload sample: No payload files found yet. Add .txt or .payload files to enable this area.
+---
+[2026-04-26T21:36:39.933833] Upload execution probe - /spPostUploadMultipleFiles
+Loaded 10 payload entries.
+Testing endpoint: /spPostUploadMultipleFiles
+Payload: shell.php.jpg
+MIME: image/jpeg
+Status: 500
+Body: {"error":"Cannot read properties of undefined (reading 'length')"}
+Payload: shell.php%00.jpg
+MIME: image/jpeg
+Status: 500
+Body: {"error":"Cannot read properties of undefined (reading 'length')"}
+Payload: invoice.pdf.exe
+MIME: application/x-msdownload
+Status: 500
+Body: {"error":"Cannot read properties of undefined (reading 'length')"}
+Payload: largefile_over_limit.jpg
+MIME: image/jpeg
+Status: 500
+Body: {"error":"Cannot read properties of undefined (reading 'length')"}
+Payload: ../../../../windows/system32/drivers/etc/hosts
+MIME: application/octet-stream
+Status: 500
+Body: {"error":"Cannot read properties of undefined (reading 'length')"}
+Payload: image_with_php_payload.jpg
+MIME: image/jpeg
+Status: 500
+Body: {"error":"Cannot read properties of undefined (reading 'length')"}
+---
+[2026-04-26T22:02:34.527263] Upload execution probe - /spPostUploadMultipleFiles
+Loaded 10 payload entries.
+Testing endpoint: /spPostUploadMultipleFiles
+Payload: shell.php.jpg
+MIME: image/jpeg
+Status: 200
+Body: {"success":true,"data":[165]}
+Payload: shell.php%00.jpg
+MIME: image/jpeg
+Status: 200
+Body: {"success":true,"data":[166]}
+Payload: invoice.pdf.exe
+MIME: application/x-msdownload
+Status: 200
+Body: {"success":true,"data":[167]}
+Payload: largefile_over_limit.jpg
+MIME: image/jpeg
+Status: 200
+Body: {"success":true,"data":[168]}
+Payload: ../../../../windows/system32/drivers/etc/hosts
+MIME: application/octet-stream
+Status: 200
+Body: {"success":true,"data":[169]}
+Payload: image_with_php_payload.jpg
+MIME: image/jpeg
+Status: 200
+Body: {"success":true,"data":[170]}
+---
+[2026-04-26T22:03:46.073371] Upload execution probe - /spPostUploadMultipleFiles
+Loaded 10 payload entries.
+Testing endpoint: /spPostUploadMultipleFiles
+Payload: shell.php.jpg
+MIME: image/jpeg
+Status: 200
+Body: {"success":true,"data":[171]}
+Payload: shell.php%00.jpg
+MIME: image/jpeg
+Status: 200
+Body: {"success":true,"data":[172]}
+Payload: invoice.pdf.exe
+MIME: application/x-msdownload
+Status: 200
+Body: {"success":true,"data":[173]}
+Payload: largefile_over_limit.jpg
+MIME: image/jpeg
+Status: 200
+Body: {"success":true,"data":[174]}
+Payload: ../../../../windows/system32/drivers/etc/hosts
+MIME: application/octet-stream
+Status: 200
+Body: {"success":true,"data":[175]}
+Payload: image_with_php_payload.jpg
+MIME: image/jpeg
+Status: 200
+Body: {"success":true,"data":[176]}

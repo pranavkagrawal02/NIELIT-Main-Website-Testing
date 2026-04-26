@@ -1,0 +1,226 @@
+Yes. Here's exactly what each command does and where files go.
+
+npm.cmd run test:all
+This runs all 3 suites in sequence: eye, edit, and archive, via scripts/blog-all-tests.js.
+
+It saves output under images/:
+
+images/eye/
+images/edit/
+images/archive/
+
+Logs go to:
+
+images/eye/blog-management-results.txt
+images/edit/blog-management-edit-results.txt
+images/archive/blog-archive-image-results.txt
+
+What it does:
+
+opens login page
+fills username/password
+waits for you to complete OTP manually
+after you press ENTER, it runs:
+eye: checks public-view/eye links in Blog Management
+edit: checks edit/pen links in Blog Management
+archive: checks image-view links in Blog Archive
+
+Important: when you use test:all, screenshots do not go to screenshots/, screenshots_edit/, or screenshots_archive/. They go to images/....
+
+npm.cmd run test:archive
+This runs only the Blog Archive image check via scripts/blog-archive-image-test.js.
+
+It saves output by default in:
+
+screenshots: screenshots_archive/screenshots/
+log file: screenshots_archive/blog-archive-image-results.txt
+
+What it does:
+
+logs in
+waits for OTP
+opens Blog Archive
+checks each archive entry/version row
+clicks the image/eye button
+verifies whether a real image opens
+if image exists: logs PASS
+if image does not open: logs FLAGGED and saves a screenshot
+
+npm.cmd run test:edit
+This runs only the Blog Management edit/pen check via scripts/blog-management-edit-test.js.
+
+It saves output by default in:
+
+screenshots: screenshots_edit/
+log file: screenshots_edit/blog-management-edit-results.txt
+
+What it does:
+
+logs in
+waits for OTP
+opens Blog Management
+checks each row's edit/pen button
+verifies the opened edit page/modal URL contains admin by default
+if URL looks correct: logs PASS
+if not: logs FLAGGED and saves a screenshot
+
+npm.cmd run test:eye
+You didn't ask this one in the second message, but for completeness:
+
+Default output:
+
+screenshots: screenshots/
+log file: screenshots/blog-management-results.txt
+
+What it does:
+
+logs in
+waits for OTP
+opens Blog Management
+checks each eye/public-view link
+if opened URL contains admin, it flags it and saves a screenshot
+otherwise it marks it PASS
+
+Your currently open files match the individual runs:
+
+screenshots/blog-management-results.txt
+screenshots_edit/blog-management-edit-results.txt
+
+If you want, I can also make a small table in the README.md so this is easy to remember.
+
+4:30 PM
+
+[2335/2336 | 99.96%] ID 39 -> SKIPPED (row not visible after refresh)
+[2336/2336 | 99.96%] Testing ID: 27
+[2336/2336 | 100.00%] ID 27 -> SKIPPED (row not visible after refresh)
+Completed Blog Management eye icon URL scan.
+Summary -> PASS: 189, FLAGGED: 1, SKIPPED: 2146, TOTAL: 2336
+----- END SUITE: EYE (PASS, 41051.7s) -----
+
+----- START SUITE: EDIT -----
+Script: C:\PranavPersonalProjects\NIELIT_Admin Dashboard_HQ_Testing_Automation\scripts\blog-management-edit-test.js
+Output folder: C:\PranavPersonalProjects\NIELIT_Admin Dashboard_HQ_Testing_Automation\images\edit
+Results file: C:\PranavPersonalProjects\NIELIT_Admin Dashboard_HQ_Testing_Automation\images\edit\blog-management-edit-results.txt
+Opened login page: http://45.118.49.243/adminLogin
+Credentials submitted. Enter OTP in browser and complete login.
+^CTerminate batch job (Y/N)? Y
+PS C:\PranavPersonalProjects\NIELIT_Admin Dashboard_HQ_Testing_Automation>
+
+Archive run summary for npm.cmd run test:archive
+
+Files are saved here:
+Screenshots: C:\PranavPersonalProjects\NIELIT_Admin Dashboard_HQ_Testing_Automation\screenshots_archive\screenshots
+Result log: C:\PranavPersonalProjects\NIELIT_Admin Dashboard_HQ_Testing_Automation\screenshots_archive\blog-archive-image-results.txt
+
+Latest archive run summary from 2026-04-14:
+FLAGGED: 871
+SKIPPED: 2122
+PASS: 0
+RUN_ERROR: 1
+
+Current screenshot count in screenshots_archive\screenshots:
+882 jpeg files
+
+What this means:
+FLAGGED means the script clicked an image-view action but did not detect a real image, so it saved a screenshot for review.
+SKIPPED means the row usually had no eye button, so the script could not test it.
+PASS: 0 means the script did not find any case where it confidently detected a real image opening.
+RUN_ERROR: 1 means the run did not finish cleanly.
+
+Main inference:
+Many archive rows were not testable because no eye button was found.
+Among the rows that were tested, most were flagged.
+Many flagged rows opened or stayed on http://45.118.49.243/adminDashboard, which suggests the image view may not be opening correctly.
+The log looks heavily concentrated on e_learningheading, so the run may not have progressed far beyond that entry before the browser or session closed.
+
+
+
+
+For that npm.cmd run test:all run, the saved files are under the images folder, not the old screenshots folders.
+
+Your results are here:
+
+blog-management-results.txt
+blog-management-edit-results.txt
+Screenshot folders are here:
+
+eye
+edit
+archive
+From the log you shared:
+
+EYE finished, so its results are in images/eye/
+EDIT started but you pressed Ctrl+C during OTP, so images/edit/ may contain only a partial or newly started log
+ARCHIVE did not run after that interruption
+If you want to check quickly in the terminal, run:
+
+Get-ChildItem .\images\eye
+Get-ChildItem .\images\edit
+Get-ChildItem .\images\archive
+And to open the exact result files:
+
+notepad .\images\eye\blog-management-results.txt
+notepad .\images\edit\blog-management-edit-results.txt
+The old folders screenshots/, screenshots_edit/, and screenshots_archive/ are used when you run the individual commands, not test:all.
+
+
+
+
+
+
+For npm.cmd run test:archive, the files are saved here:
+
+Screenshots: screenshots_archive/screenshots
+Result log: blog-archive-image-results.txt
+From your latest archive run on 2026-04-14, here’s the practical summary:
+
+FLAGGED: 871
+SKIPPED: 2122
+PASS: 0
+RUN_ERROR: 1
+Also, the screenshots folder currently contains 882 .jpeg files. That is a little higher than 871 because the folder includes screenshots from earlier/interrupted archive runs too.
+
+What you can infer:
+
+FLAGGED means the script clicked an image-view action but did not detect a real image, so it saved a screenshot for review.
+SKIPPED means that row usually had no-eye-button, so the script could not test it.
+PASS: 0 means the script did not find any case where it confidently detected a real image opening.
+RUN_ERROR: 1 means the run did not finish cleanly. Your log ends with:
+RUN_ERROR=locator.count: Target page, context or browser has been closed
+The strongest signal from this run is:
+
+many archive rows are not testable because no eye button was found
+among the rows that were tested, most were flagged
+many flagged rows opened or stayed on http://45.118.49.243/adminDashboard, which suggests the image view may not be opening correctly
+A few example flagged screenshots are:
+
+Blog Archive_e_learningheading_row_0_0_0.jpeg
+Blog Archive_e_learningheading_row_1_1_1.jpeg
+Blog Archive_e_learningheading_row_2_1_2.jpeg
+One important note: this log looks heavily concentrated on e_learningheading, so the run may not have progressed far beyond that entry before the browser/session closed.
+
+If you want, I can make a short summary text file for this archive run too.
+
+
+
+For npm.cmd run test:edit, the default save location is:
+
+Screenshots folder: screenshots_edit
+Result log: blog-management-edit-results.txt
+What you can infer from your summary:
+
+PASS: 24 means 24 edit links opened correctly and matched the expected URL rule.
+FLAGGED: 0 means no suspicious edit-link cases were found, so no issue screenshots were needed.
+SKIPPED: 2312 means most rows could not be tested because the script could not see the row when it tried to process it.
+TOTAL: 2336 means it attempted to work through 2336 IDs.
+Most important takeaway:
+
+This run did not find bad edit URLs.
+But it only successfully validated 24 rows.
+So the result is not “everything is fine”; it is more like “no problems found among the small number of rows the script could actually test.”
+About screenshots:
+
+This script saves screenshots only for FLAGGED cases.
+Since your run has FLAGGED: 0, there may be no new screenshots in screenshots_edit/.
+The main useful output for this run is the log file.
+If you want, I can also add this test:edit summary to command-output-notes.txt.

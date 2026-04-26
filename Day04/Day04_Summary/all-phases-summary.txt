@@ -1,0 +1,39 @@
+
+# API Security Test Summary (OWASP Top 10)
+
+## Basic Phase
+- [auth] POST /captcha - no sensitive info in response: **PASS**
+- [auth] POST /api/validateCaptcha - method enforcement: **PASS**
+- [auth] POST /send2FACode - brute force not allowed: **PASS**
+- [auth] POST /spSubmitFormOperations - method enforcement: **PASS**
+
+## Medium Phase
+- [auth] POST /send2FACode - brute force multiple attempts: **FAIL** (Expected >= 3 failures, got 0)
+	- Full API: http://172.16.100.114:5000/send2FACode
+- All other Medium tests: **PASS** (see Playwright's default reports for details)
+
+## Advance Phase
+- [auth] POST /send2FACode - rate limit bypass (header spoof): **PASS**
+- [blog] POST /getAllBlogs - mass assignment: **FAIL** (expect(received).toContain(expected))
+	- Full API: http://172.16.100.114:5000/getAllBlogs
+- [centers] PUT /update-center - mass assignment: **PASS**
+- [blog] POST /ImageDataArchive - IDOR (access other image): **FAIL** (expected 200, got [401, 403, 404, 422, 500])
+	- Full API: http://172.16.100.114:5000/ImageDataArchive
+- [misc] POST /clear-redis-cache - privilege escalation: **PASS**
+- [header] POST /updateHeader - XSS payload: **PASS**
+- [forms] POST /custom-forms/get-data - IDOR (access other form data): **PASS**
+- [centers] POST /get-centers - SSRF attempt: **PASS**
+- [auth] POST /send2FACode - rate limit bypass (header spoof): **PASS**
+- [users] POST /getEmployees - IDOR (access other user): **FAIL** (expected 400, got [401, 403, 404, 422, 500])
+	- Full API: http://172.16.100.114:5000/getEmployees
+- [forms] POST /custom-forms/get - SQLi in id: **FAIL** (expected 200, got [400, 401, 403, 404, 422, 500])
+	- Full API: http://172.16.100.114:5000/custom-forms/get
+- [auth] POST /spSubmitFormOperations - business logic abuse: **PASS**
+- [users] POST /getDepartments - injection: **PASS**
+- [blog] POST /getAllBlogs - mass assignment: **PASS**
+
+**Legend:**
+- **PASS**: Test passed, expected security control in place.
+- **FAIL**: Test failed, possible vulnerability or unexpected response.
+
+Review failed cases for further investigation and remediation.

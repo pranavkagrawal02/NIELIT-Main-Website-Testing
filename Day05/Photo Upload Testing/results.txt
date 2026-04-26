@@ -1,0 +1,45 @@
+---
+[2026-04-26T21:26:14.999345] SKIPPED
+No payload files found yet. Add .txt or .payload files to enable this area.
+---
+[2026-04-26T21:30:47.891620] Payload inventory
+Loaded 11 payload entries.
+Payload sample: valid-looking.jpg
+Payload sample: corrupted-header.jpg
+Payload sample: polyglot-image.html.jpg
+Payload sample: oversized-banner.png
+Payload sample: exif-script-payload.jpg
+Payload sample: animated-gif-test.gif
+Payload sample: double-extension-photo.php.png
+Payload sample: transparent-pixel.png
+Payload sample: ---
+Payload sample: [2026-04-26T21:26:14.999345] SKIPPED
+Payload sample: No payload files found yet. Add .txt or .payload files to enable this area.
+---
+[2026-04-26T22:03:46.526822] Upload execution probe - /spPostDocuments
+Loaded 8 payload entries.
+Testing endpoint: /spPostDocuments
+Payload: valid-looking.jpg
+MIME: image/jpeg
+Status: 200
+Body: {"success":true,"docid":16264}
+Payload: corrupted-header.jpg
+MIME: image/jpeg
+Status: 200
+Body: {"success":true,"docid":16265}
+Payload: polyglot-image.html.jpg
+MIME: image/jpeg
+Status: 200
+Body: {"success":true,"docid":16266}
+Payload: oversized-banner.png
+MIME: image/png
+Status: 200
+Body: {"success":true,"docid":16267}
+Payload: exif-script-payload.jpg
+MIME: image/jpeg
+Status: 200
+Body: {"success":true,"docid":16268}
+Payload: animated-gif-test.gif
+MIME: image/gif
+Status: 200
+Body: {"success":true,"docid":16269}

@@ -1,0 +1,12 @@
+# NIELIT Main Website - API Inventory
+# Populated by Day04/scripts/discover-apis.js (--app=mainWebsite)
+#
+# Format per entry:
+#   ## Section: <page / module name>
+#   - <METHOD> <path>   -> <status>   (<short purpose>)
+#       Trigger    : <UI action that fires it>
+#       Auth       : <cookie / bearer / none>
+#       Req body   : <summary or "-">
+#       Resp body  : <summary>
+#
+# (empty - run discovery to fill)

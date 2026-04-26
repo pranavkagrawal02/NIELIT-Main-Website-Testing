@@ -1,0 +1,90 @@
+================================================================================
+ DAY 03 - OTP SECURITY TESTING - SUMMARY REPORT
+ NIELIT Admin Login (2FA step)
+================================================================================
+
+Date    : 2026-04-21
+Target  : http://172.16.100.114:81/adminLogin
+Account : Pranav
+Tooling : Python 3.12 + Playwright 1.58 (Chromium, headed)
+
+--------------------------------------------------------------------------------
+ TESTS EXECUTED
+--------------------------------------------------------------------------------
+  * Test 1 : OTP Rate-Limit Probe     (15:33 - 15:42, ~8.5 min)
+              - 100 random 8-digit OTPs submitted sequentially.
+  * Test 2 : OTP Length-Ramp Probe    (16:08 - 16:10, ~1.5 min)
+              - Up to 100 wrong OTPs, length 1 -> 10 digits, stop-on-block.
+
+--------------------------------------------------------------------------------
+ KEY RESULTS (in points)
+--------------------------------------------------------------------------------
+  * Test 1 (rate-limit): 100 wrong OTPs accepted, NO 429, NO lockout.
+  * Test 2 (length-ramp): Blocked on 6th wrong 1-digit OTP with HTTP 429
+                          -> "Your account is blocked... contact administrator."
+  * Same endpoint / same user / ~35 min apart produced OPPOSITE behaviour.
+  * Per-OTP counter works (5 wrong -> OTP invalidated).
+  * Short (1-digit) OTPs accepted and consume attempt budget.
+  * Test 1 attempt #29 returned HTTP 200 with EMPTY body (anomaly).
+  * Vite dev-mode error overlay visible = dev build on tested host.
+  * Attempt-remaining count ("5..4..3..2..1") leaked to client.
+
+--------------------------------------------------------------------------------
+ FINDINGS (by severity)
+--------------------------------------------------------------------------------
+ HIGH
+  * Inconsistent rate-limit behaviour between two runs.
+  * No session lockout after per-OTP counter hits 0 (Test 1).
+  * No IP / session / user rate limit on /verifyOtp.
+  * Hard account block (admin-only unblock) -> trivial targeted DoS.
+  * Username enumeration + lockout = attacker can DoS any admin with 5 hits.
+
+ MEDIUM
+  * Remaining-attempts count disclosed to client.
+  * Short-length OTPs consume attempt budget (burns legit user's tries).
+  * HTTP 200 + empty body on an invalid OTP (state-machine bug suspect).
+  * Dev build (Vite overlay) exposed in tested environment.
+
+ INFO / OPEN
+  * "Resend Code" counter-reset behaviour not yet tested.
+  * 429 body confirmed: permanent block, no Retry-After / self-service.
+
+--------------------------------------------------------------------------------
+ LIKELY ROOT CAUSE OF INCONSISTENCY
+--------------------------------------------------------------------------------
+  * Limiter appears bound to the current OTP lifecycle.
+  * Once OTP is expired, later submissions bypass the counter
+    (explains why Test 1 sailed past 100 and Test 2 blocked at #6).
+  * Limiter is NOT session / user / IP scoped.
+
+--------------------------------------------------------------------------------
+ TOP RECOMMENDATIONS
+--------------------------------------------------------------------------------
+  R-1  Rate-limit per session / user / IP, not per OTP record.
+  R-2  Reject malformed-length OTPs with 400 WITHOUT consuming a try.
+  R-3  Replace hard block with temporary lockout + exponential back-off
+       and self-service unlock (email link / backup code).
+  R-4  Stop returning remaining-attempts to the client ("Invalid OTP" only).
+  R-5  Rate-limit "Resend Code" (min interval + cap per session).
+  R-6  Invalidate session when per-OTP counter hits 0; force re-login.
+  R-7  Investigate HTTP 200 / empty-body anomaly on attempt #29.
+  R-8  Ship production build (vite build) - no dev overlay / HMR / maps.
+  R-9  Server-side logging & alerting on OTP brute-force patterns.
+
+--------------------------------------------------------------------------------
+ OVERALL RISK RATING : HIGH
+--------------------------------------------------------------------------------
+ Reason: inconsistent protection, info leakage, trivial DoS of admin
+         accounts, state-machine anomaly, and dev build exposure.
+
+--------------------------------------------------------------------------------
+ ARTIFACTS
+--------------------------------------------------------------------------------
+  Day03/scripts/otp_rate_limit_test.py
+  Day03/scripts/otp_length_ramp_test.py
+  Day03/TestResult/otp-rate-limit-report.txt   (full report, Test 1)
+  Day03/TestResult/otp-rate-limit-review.txt   (raw log,     Test 1)
+  Day03/TestResult/otp-length-ramp-report.txt  (full report, Test 2)
+  Day03/TestResult/otp-length-ramp-review.txt  (raw log,     Test 2)
+================================================================================
+        
